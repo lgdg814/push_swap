@@ -3,7 +3,7 @@ CC= cc
 CFLAGS= -Wall -Werror -Wextra
 AR= ar
 ARFLAGS= rcs
-SRCS=	ft_strlen.c \
+SRCS=
 
 OBJS= $(SRCS:.c=.o)
 
