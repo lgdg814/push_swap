@@ -1,4 +1,4 @@
-NAME= libftprintf.a
+NAME= push_swap.a
 CC= cc
 CFLAGS= -Wall -Werror -Wextra
 AR= ar
