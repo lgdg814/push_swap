@@ -20,11 +20,11 @@ $(NAME): $(OBJS)
 	@$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	@echo "\e[1;31mcleaning\e[0m files"
+	@echo "\e[1;95mcleaning\e[0m files"
 	@rm -f $(OBJS)
 
 fclean:	clean
-	@echo "\e[1;31mcleaning\e[0m archive"
+	@echo "\e[1;95mcleaning\e[0m archive"
 	@rm -f $(NAME)
 
 re: fclean all
