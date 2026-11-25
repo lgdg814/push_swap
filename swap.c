@@ -6,7 +6,7 @@
 /*   By: tmaissne <tmaissne@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/11/25 15:39:58 by tmaissne         ###   ########.fr       */
+/*   Updated: 2026/11/25 15:51:32 by tmaissne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,9 @@ int main(void)
     int     c = 3;
     t_list  *lst;
 
-    lst = lst_new(&a);
-    lst->next = lst_new(&b);
-    lst->next->next = lst_new(&c);
+    lst = lst_new(a);
+    lst->next = lst_new(b);
+    lst->next->next = lst_new(c);
 
     ft_printf("Avant swap : ");
     print_list(lst);
