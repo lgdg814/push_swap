@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: tmaissne <tmaissne@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/11/25 15:51:32 by tmaissne         ###   ########.fr       */
+/*   Created: 2026/11/25 18:07:27 by tmaissne          #+#    #+#             */
+/*   Updated: 2026/11/25 18:07:32 by tmaissne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ void	swap(t_list	*lst)
 	t_list	*prev;
 	void	*tmp;
 
+	if(!lst || lst->next == NULL)
+		return;
 	prev = lst;
 	lst = lst->next;
 	tmp = prev->content;
@@ -24,38 +26,8 @@ void	swap(t_list	*lst)
 	lst->content = tmp;
 }
 
-static void print_list(t_list *lst)
+void    push(t_list *lst1, t_list *lst2)
 {
-    while (lst)
-    {
-        ft_printf("%d", *(int *)lst->content);
-        if (lst->next)
-            ft_printf(" -> ");
-        lst = lst->next;
-    }
-    ft_printf("\n");
+	lst1->content = lst2->content;
 }
 
-int main(void)
-{
-    int     a = 1;
-    int     b = 2;
-    int     c = 3;
-    t_list  *lst;
-
-    lst = lst_new(a);
-    lst->next = lst_new(b);
-    lst->next->next = lst_new(c);
-
-    ft_printf("Avant swap : ");
-    print_list(lst);
-
-    swap(lst);
-
-    ft_printf("Apres swap : ");
-    print_list(lst);
-
-    /* Resultat attendu : 2 -> 1 -> 3 */
-
-    return (0);
-}
