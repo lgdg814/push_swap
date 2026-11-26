@@ -4,5 +4,6 @@
 #include "libft.h"
 
 void	swap(t_list	*lst);
+void	rotate(t_list *lst);
 
 #endif

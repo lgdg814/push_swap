@@ -38,7 +38,7 @@ int main(int c, char **v)
 	ft_printf("\n--After modification--\n");
 	j = ft_atoi(v[1]);
 	lst = tmp;
-	swap(lst);
+	rotate(lst);
 	while (lst)
 	{
 		ft_printf("%d", *(int *)lst->content);
