@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   swap.c                                             :+:      :+:    :+:   */
+/*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: tmaissne <tmaissne@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/11/25 17:35:44 by tmaissne         ###   ########.fr       */
+/*   Updated: 2026/11/26 17:50:08 by tmaissne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,3 +33,12 @@ void    push(t_list *lst1, t_list *lst2)
 	lst1->content = lst2->content;
 }
 
+void	rotate(t_list *lst)
+{
+	int			nextcontent;
+	t_list		*nextnode;
+
+	while
+	{
+	}
+}
