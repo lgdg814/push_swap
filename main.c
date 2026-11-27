@@ -8,42 +8,60 @@ void	*del(void *content)
 	return (0);
 }
 
+void	printcontent(t_list *lst, char c)
+{
+	ft_printf("stack %c : ", c);
+	while (lst)
+		{
+			ft_printf("%d", *(int *)lst->content);
+			if (lst->next)
+				ft_printf(" -> ");
+			lst = lst->next;
+		}
+}
+
 int main(int c, char **v)
 {
 	srand((unsigned int)time(NULL));
 
-	t_list	*lst;
-	t_list	*tmp;
-	int		*i;
+	t_list	*lsta;
+	t_list	*lstb;
+	int		i;
 	int		j;
-	(void)c;
+	int		*nb;
 
-	j = ft_atoi(v[1]);
-	i = malloc(sizeof(int));
-    *i = rand() % 10 + 1;
-	lst = ft_lstnew(i);
-	tmp = lst;
-	while (j > 0)
+	lstb = NULL;
+	j = 1;
+	i = 1;
+	nb = 0;
+	if(c == 1)
+		return(ft_printf("Not enough arguments"));
+	while(v[i])
+		i++;
+	nb = malloc(sizeof(int));
+	*nb = ft_atoi(v[j]);
+	lsta = ft_lstnew(nb);
+	while(j <= i)
 	{
-		i = malloc(sizeof(int));
-		*i = rand() % 10 + 1;
-		ft_lstadd_back(&lst, ft_lstnew(i));
-		ft_printf("%d", *(int *)lst->content);
-		if (lst->next && j > 1)
-			ft_printf(" -> ");
-		j--;
-		lst = lst->next;
+		j++;
+		nb = malloc(sizeof(int));
+		*nb = ft_atoi(v[j]);
+		ft_lstadd_back(&lsta, ft_lstnew(nb));
 	}
-	ft_printf(" -> %d", *(int *)lst->content);
-	ft_printf("\n--After modification--\n");
-	j = ft_atoi(v[1]);
-	lst = tmp;
-	rotate(&lst);
-	while (lst)
-	{
-		ft_printf("%d", *(int *)lst->content);
-		if (lst->next)
-			ft_printf(" -> ");
-		lst = lst->next;
-	}
+	printcontent(lsta, 'a');
+	// ft_printf(" -> %d", *(int *)lst->content);
+	// if (stacks == 1)
+	// {
+	// 	ft_printf("\nstack b : ");
+	// 	lstb = ft_lstnew(NULL);
+	// }
+	// ft_printf("\n--After modification--\n");
+	// ft_printf("stack a : ");
+	// printcontent(lst);
+	// if(stacks == 2)
+	// {
+	// 	ft_printf("\nstack b : ");
+	// 	printcontent(lstb);
+	// 	ft_printf("\n");
+	// }
 }

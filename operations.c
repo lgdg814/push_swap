@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tmaissne <tmaissne@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/11/26 19:15:08 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/27 17:50:43 by tmaissne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,11 +58,3 @@ void	reverse_rotate(t_list **lst)
 	tmp->prev = *lst;
 	(*lst)->prev = NULL;
 }
-
-// 1 5 4 2
-
-// first = 1
-// tmp = 1
-// prev = 1
-// lst = 5
-// lst = 1
