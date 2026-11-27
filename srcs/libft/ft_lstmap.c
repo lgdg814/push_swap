@@ -6,11 +6,12 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 15:24:42 by npierre           #+#    #+#             */
-/*   Updated: 2026/10/30 17:15:52 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/27 18:13:09 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include "push_swap.h"
 
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
