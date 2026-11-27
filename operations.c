@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/11/26 19:15:08 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/27 16:14:14 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,9 @@ void	rotate(t_list **lst)
 {
 	t_list *tmp;
 
-	tmp = *lst;
 	if(!lst)
 		return;
+	tmp = *lst;
 	*lst = ft_lstlast(*lst);
 	(*lst)->prev->next = NULL;
 	(*lst)->next = tmp;
@@ -47,22 +47,22 @@ void	rotate(t_list **lst)
 
 void	reverse_rotate(t_list **lst)
 {
-	t_list *tmp;
+	t_list	*tmp;
 
-	tmp = *lst;
-	if(!lst)
+	if (!lst)
 		return;
-	*lst = ft_lstlast(*lst);
-	(*lst)->prev->next = NULL;
-	(*lst)->next = tmp;
-	tmp->prev = *lst;
-	(*lst)->prev = NULL;
+	tmp = ft_lstlast(*lst);
+	tmp->next = *lst;
+	(*lst)->next->prev = NULL;
+	(*lst)->prev = tmp;
+	(*lst)->next = NULL;
+	*lst = ft_lstfirst(*lst);
 }
 
-// 1 5 4 2
+// 1 2 3 4 5
 
-// first = 1
-// tmp = 1
-// prev = 1
 // lst = 5
-// lst = 1
+
+// tmp = 1
+
+// 2 3 4 5 1

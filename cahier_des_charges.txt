@@ -1,0 +1,67 @@
+4 algo : trois reel et un pour choisir lequel
+
+point commun des 4 :
+
+rend les differentes operations effectuées dans l'ordre :
+
+sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb, rrr
+
+renvoie aussi le nombre d'operation effectuées
+
+
+
+disorder metric : un programme qui mesure le desordre de la sequence et qui renvoie respectivement :
+
+Low disorder: if disorder < 0.2, your chosen method must run in O(n2) time.
+
+Medium disorder: if 0.2 ≤ disorder < 0.5, your chosen method must run in
+O(n√n) time.
+
+High disorder: if disorder ≥ 0.5, your chosen method must run in O(n log n)
+time.
+
+
+An optional strategy selector: (a inclure dans la commande d'execution)
+--simple Forces the use of your O(n2) algorithm.
+--medium Forces the use of your O(n√n) algorithm.
+--complex Forces the use of your O(n log n) algorithm.
+--adaptive Forces the use of your adaptive algorithm based on disorder.
+This is the default behavior if no selector is given.
+
+et un autre optionnel : --bench
+
+◦ The computed disorder (% with two decimals).
+◦ The name of the strategy used and its theoretical complexity class.
+◦ The total number of operations.
+◦ The count of each operation type (sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb,
+rrr).
+
+le program doit envoyer la plus petite suite d'operation separe par un simple '\n'
+
+si rien n'est envoye dans l'execution, le programme ne montre rien et retourne le prompt
+
+
+si une erreur survient, le programme renvoie sur la sortie erreur : "ERROR\n"
+
+for example:
+arguments that are not integers,
+integers outside
+valid range
+duplicate values.
+
+
+
+
+For 100 random numbers, your program should use:
+
+◦ Less than 2000 operations to pass (minimum requirement)
+◦ Less than 1500 operations for good performance
+◦ Less than 700 operations for excellent performance
+
+• For 500 random numbers, your program should use:
+
+◦ Less than 12000 operations to pass (minimum requirement)
+◦ Less than 8000 operations for good performance
+◦ Less than 5500 operations for excellent performance
+
+All of this will be verified during your evaluation using the provided checker
