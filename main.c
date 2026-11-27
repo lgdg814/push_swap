@@ -1,11 +1,10 @@
 #include "push_swap.h"
-#include <time.h>
+#include "ft_printf.h"
+#include "libft.h"
 
-void	*del(void *content)
+void	del(int content)
 {
-	free(content);
-	content = NULL;
-	return (0);
+	content = 0;
 }
 
 void	printcontent(t_list *lst, char c)
@@ -13,7 +12,7 @@ void	printcontent(t_list *lst, char c)
 	ft_printf("stack %c : ", c);
 	while (lst)
 		{
-			ft_printf("%d", *(int *)lst->content);
+			ft_printf("%d", lst->content);
 			if (lst->next)
 				ft_printf(" -> ");
 			lst = lst->next;
@@ -22,33 +21,26 @@ void	printcontent(t_list *lst, char c)
 
 int main(int c, char **v)
 {
-	srand((unsigned int)time(NULL));
-
 	t_list	*lsta;
 	t_list	*lstb;
 	int		i;
-	int		j;
-	int		*nb;
+	int		nb;
 
+	lsta = NULL;
 	lstb = NULL;
-	j = 1;
 	i = 1;
 	nb = 0;
+
 	if(c == 1)
 		return(ft_printf("Not enough arguments"));
-	while(v[i])
-		i++;
-	nb = malloc(sizeof(int));
-	*nb = ft_atoi(v[j]);
-	lsta = ft_lstnew(nb);
-	while(j <= i)
+	while(i < c)
 	{
-		j++;
-		nb = malloc(sizeof(int));
-		*nb = ft_atoi(v[j]);
+		nb = ft_atoi(v[i]);
 		ft_lstadd_back(&lsta, ft_lstnew(nb));
+		i++;
 	}
 	printcontent(lsta, 'a');
+	ft_lstclear(&lsta, del);
 	// ft_printf(" -> %d", *(int *)lst->content);
 	// if (stacks == 1)
 	// {
