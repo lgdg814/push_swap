@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/11/27 16:14:14 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/27 17:51:16 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	swap(t_list	*lst)
 	lst->content = tmp;
 }
 
-void    push(t_list *lst1, t_list *lst2)
+void	push(t_list *lst1, t_list *lst2)
 {
 	lst1->content = lst2->content;
 }
@@ -58,11 +58,3 @@ void	reverse_rotate(t_list **lst)
 	(*lst)->next = NULL;
 	*lst = ft_lstfirst(*lst);
 }
-
-// 1 2 3 4 5
-
-// lst = 5
-
-// tmp = 1
-
-// 2 3 4 5 1
