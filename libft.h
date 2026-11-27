@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 15:02:50 by npierre           #+#    #+#             */
-/*   Updated: 2026/11/25 15:09:23 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/26 18:16:46 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,11 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-typedef struct s_list
+typedef struct s_dl_list
 {
-	void			*content;
-	struct s_list	*next;
+	void				*content;
+	struct s_dl_list	*next;
+	struct s_dl_list	*prev;
 }	t_list;
 
 int				ft_isalpha(int c);
