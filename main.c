@@ -20,26 +20,6 @@ void	printcontent(t_list *lst, char c)
 		ft_printf("\n");
 }
 
-t_list	*if_av_i(int ac, char **av)
-{
-	t_list	*lsta;
-	t_list	*lstb;
-	int		i;
-	int		nb;
-
-	lsta = NULL;
-	lstb = NULL;
-	i = 1;
-	nb = 0;
-		while(i < ac)
-	{
-		nb = ft_atoi(av[i]);
-		ft_lstadd_back(&lsta, ft_lstnew(nb));
-		i++;
-	}
-	return (lsta);
-}
-
 int main(int ac, char **av)
 {
 	t_list	*lsta;

@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:00:27 by npierre           #+#    #+#             */
-/*   Updated: 2026/11/30 16:55:54 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/30 17:56:55 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,4 +30,22 @@ t_list	*parsing_to_lst(char *str)
 		i++;
 	}
 	return (stack_a);
+}
+
+t_list	*if_av_i(int ac, char **av)
+{
+	t_list	*lsta;
+	int		i;
+	int		nb;
+
+	lsta = NULL;
+	i = 1;
+	nb = 0;
+		while(i < ac)
+	{
+		nb = ft_atoi(av[i]);
+		ft_lstadd_back(&lsta, ft_lstnew(nb));
+		i++;
+	}
+	return (lsta);
 }

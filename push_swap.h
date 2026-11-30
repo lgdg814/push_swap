@@ -4,6 +4,7 @@
 typedef struct s_dl_list
 {
 	int					content;
+	int					rank;
 	struct s_dl_list	*next;
 	struct s_dl_list	*prev;
 }	t_list;
