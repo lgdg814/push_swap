@@ -20,7 +20,7 @@ void	printcontent(t_list *lst, char c)
 		ft_printf("\n");
 }
 
-int main(int c, char **v)
+t_list	*if_av_i(int ac, char **av)
 {
 	t_list	*lsta;
 	t_list	*lstb;
@@ -31,33 +31,38 @@ int main(int c, char **v)
 	lstb = NULL;
 	i = 1;
 	nb = 0;
-
-	if(c == 1)
-		return(ft_printf("Not enough arguments"));
-	while(i < c)
+		while(i < ac)
 	{
-		nb = ft_atoi(v[i]);
+		nb = ft_atoi(av[i]);
 		ft_lstadd_back(&lsta, ft_lstnew(nb));
 		i++;
 	}
+	return (lsta);
+}
+
+int main(int ac, char **av)
+{
+	t_list	*lsta;
+	t_list	*lstb;
+	int	i;
+
+	lsta = NULL;
+	lstb = NULL;
+	i = 0;
+	if(ac == 1)
+	{
+		ft_printf("Not enough arguments");
+		return (0);
+	}
+	while (av[i] && !(av[i][0] == '"'))
+		i++;
+	if (av[i][0] == '"')
+		parsing_to_lst(av[1]);
+	else
+		lsta = if_av_i(ac, av);
 	printcontent(lsta, 'a');
 	lsta = bubble_sort(lsta);
 	lsta = ft_lstfirst(lsta);
 	printcontent(lsta, 'a');
 	ft_lstclear(&lsta, del);
-	// ft_printf(" -> %d", *(int *)lst->content);
-	// if (stacks == 1)
-	// {
-	// 	ft_printf("\nstack b : ");
-	// 	lstb = ft_lstnew(NULL);
-	// }
-	// ft_printf("\n--After modification--\n");
-	// ft_printf("stack a : ");
-	// printcontent(lst);
-	// if(stacks == 2)
-	// {
-	// 	ft_printf("\nstack b : ");
-	// 	printcontent(lstb);
-	// 	ft_printf("\n");
-	// }
 }

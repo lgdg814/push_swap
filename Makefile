@@ -1,12 +1,13 @@
 NAME= push_swap
 CC= cc
-CFLAGS= -Wall -Werror -Wextra
+CFLAGS= -Wall -Werror -Wextra -g
 AR= ar
 ARFLAGS= rcs
 INCLUDES= .
 FT= ft
 LIBFT= srcs/libft/libft.a
 SRCS=	operations.c \
+		parsing.c \
 		bubble_sort.c \
 		main.c \
 
@@ -16,28 +17,34 @@ all: $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT)
 	@echo "----------------------------------------------"
-	@echo "\e[0;33mprogram creation\e[0m in progress"
 	@$(CC) $(CFLAGS) $^ -Lsrcs/libft -l$(FT) -o $@
 	@echo "\e[0;32mprogram\e[0m completed"
+	@echo "----------------------------------------------"
 	@echo "\e[1;92mdone\e[0m"
+	@echo "----------------------------------------------"
 
 $(LIBFT): srcs
 	@make --silent -C srcs/libft
 
 %.o: %.c
-	@echo "\e[33mcompilation\e[0m in progress for:" $<
+	@echo "\e[33mcompilation completed\e[0m for:" $<
 	@$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	@echo "\e[1;95mcleaning\e[0m files"
 	@rm -f $(OBJS)
+	@make --silent -C srcs/libft clean
 
-fclean:	clean
+fclean:
+	@echo "----------------------------------------------"
+	@echo "\e[1;95mcleaning\e[0m files"
+	@rm -f $(OBJS)
 	@echo "\e[1;95mcleaning\e[0m archive"
+	@echo "----------------------------------------------"
 	@rm -f $(NAME)
 	@make --silent -C srcs/libft fclean
 
 re: fclean all
 
-.PHONY: all debug clean fclean re
+.PHONY: all clean fclean re
 

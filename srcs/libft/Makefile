@@ -56,12 +56,11 @@ OBJS= $(SRCS:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@echo "\e[33mlibft archive creation\e[0m in progress"
 	@$(AR) $(ARFLAGS) $@ $^
 	@echo "\e[33mlibft archive\e[0m completed"
 
 %.o: %.c
-	@echo "\e[33mcompilation\e[0m in progress for:" $<
+	@echo "\e[33mcompilation completed\e[0m for:" $<
 	@$(CC) $(CFLAGS) -I$(INCLUDES) -c $< -o $@
 
 clean:
