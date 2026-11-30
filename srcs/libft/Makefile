@@ -47,7 +47,6 @@ SRCS=	ft_isalpha.c \
 		ft_lstdelone.c \
 		ft_lstclear.c \
 		ft_lstiter.c \
-		ft_lstmap.c \
 		ft_printf.c \
 		ft_put_chars.c \
 		ft_put_nbrs.c \

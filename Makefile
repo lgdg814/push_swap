@@ -7,6 +7,7 @@ INCLUDES= .
 FT= ft
 LIBFT= srcs/libft/libft.a
 SRCS=	operations.c \
+		bubble_sort.c \
 		main.c \
 
 OBJS= $(SRCS:.c=.o)

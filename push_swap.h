@@ -3,7 +3,7 @@
 
 typedef struct s_dl_list
 {
-	int				content;
+	int					content;
 	struct s_dl_list	*next;
 	struct s_dl_list	*prev;
 }	t_list;
@@ -22,5 +22,7 @@ void			swap(t_list	*lst);
 void			push(t_list *lst1, t_list *lst2);
 void			rotate(t_list **lst);
 void			reverse_rotate(t_list **lst);
+
+t_list			*bubble_sort(t_list	*stack_a);
 
 #endif

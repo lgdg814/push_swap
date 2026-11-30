@@ -17,6 +17,7 @@ void	printcontent(t_list *lst, char c)
 				ft_printf(" -> ");
 			lst = lst->next;
 		}
+		ft_printf("\n");
 }
 
 int main(int c, char **v)
@@ -39,6 +40,9 @@ int main(int c, char **v)
 		ft_lstadd_back(&lsta, ft_lstnew(nb));
 		i++;
 	}
+	printcontent(lsta, 'a');
+	lsta = bubble_sort(lsta);
+	lsta = ft_lstfirst(lsta);
 	printcontent(lsta, 'a');
 	ft_lstclear(&lsta, del);
 	// ft_printf(" -> %d", *(int *)lst->content);

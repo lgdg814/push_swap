@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/11/27 18:10:33 by npierre          ###   ########.fr       */
+/*   Updated: 2026/11/30 13:56:45 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 void	swap(t_list	*lst)
 {
 	t_list	*prev;
-	void	*tmp;
+	int		tmp;
 
 	if(!lst || lst->next == NULL)
 		return;
