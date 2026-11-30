@@ -23,26 +23,16 @@ void	printcontent(t_list *lst, char c)
 int main(int ac, char **av)
 {
 	t_list	*lsta;
-	t_list	*lstb;
 	int	i;
 
 	lsta = NULL;
-	lstb = NULL;
 	i = 0;
 	if(ac == 1)
 	{
 		ft_printf("Not enough arguments");
 		return (0);
 	}
-	while (av[i] && !(av[i][0] == '"'))
-		i++;
-	if (av[i][0] == '"')
-		parsing_to_lst(av[1]);
-	else
-		lsta = if_av_i(ac, av);
-	printcontent(lsta, 'a');
-	lsta = bubble_sort(lsta);
-	lsta = ft_lstfirst(lsta);
+	lsta = fill_lst(ac, av);
 	printcontent(lsta, 'a');
 	ft_lstclear(&lsta, del);
 }
