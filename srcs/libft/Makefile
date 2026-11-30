@@ -42,11 +42,11 @@ SRCS=	ft_isalpha.c \
 		ft_lstadd_front.c \
 		ft_lstsize.c \
 		ft_lstlast.c \
+		ft_lstfirst.c \
 		ft_lstadd_back.c \
 		ft_lstdelone.c \
 		ft_lstclear.c \
 		ft_lstiter.c \
-		ft_lstmap.c \
 		ft_printf.c \
 		ft_put_chars.c \
 		ft_put_nbrs.c \
@@ -56,12 +56,11 @@ OBJS= $(SRCS:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@echo "\e[33mlibft archive creation\e[0m in progress"
 	@$(AR) $(ARFLAGS) $@ $^
 	@echo "\e[33mlibft archive\e[0m completed"
 
 %.o: %.c
-	@echo "\e[33mcompilation\e[0m in progress for:" $<
+	@echo "\e[33mcompilation completed\e[0m for:" $<
 	@$(CC) $(CFLAGS) -I$(INCLUDES) -c $< -o $@
 
 clean:

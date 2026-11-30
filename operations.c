@@ -6,7 +6,7 @@
 /*   By: tmaissne <tmaissne@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/11/27 18:11:11 by tmaissne         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:18:40 by tmaissne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 void	swap(t_list	*lst)
 {
 	t_list	*prev;
-	void	*tmp;
+	int		tmp;
 
 	if(!lst || lst->next == NULL)
 		return;
@@ -27,9 +27,15 @@ void	swap(t_list	*lst)
 	lst->content = tmp;
 }
 
-void    push(t_list *lst1, t_list *lst2)
+void	push(t_list **lst1, t_list **lst2)
 {
-	lst1->content = lst2->content;
+	t_list	*tmp;
+
+	if (!*lst1)
+		return ;
+	tmp = *lst1;
+	*lst1 = tmp->next;
+	ft_lstadd_front(lst2, tmp);
 }
 
 void	rotate(t_list **lst)
