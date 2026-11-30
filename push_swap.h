@@ -20,15 +20,16 @@ void			ft_lstclear(t_list **lst, void (*del)(int));
 void			ft_lstiter(t_list *lst, void (*f)(int));
 
 void			swap(t_list	*lst);
-void			push(t_list **lst1, t_list **lst2);
+void			push(t_list *lst1, t_list *lst2);
 void			rotate(t_list **lst);
 void			reverse_rotate(t_list **lst);
 t_list			*parsing_to_lst(char *str);
+t_list			*if_av_i(int ac, char **av);
+t_list			*fill_lst(int ac, char	**av);
 
 t_list			*bubble_sort(t_list	*stack_a);
 void			ft_assign_rank(t_list *lst);
 void			chunck_sort(t_list *lst1, t_list *lst2);
 
-void			del(int content);
 
 #endif

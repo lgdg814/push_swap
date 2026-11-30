@@ -8,8 +8,9 @@ FT= ft
 LIBFT= srcs/libft/libft.a
 SRCS=	operations.c \
 		parsing.c \
-		chunck_sort.c \
 		bubble_sort.c \
+		chunck_sort.c \
+		check_exec.c \
 		main.c \
 
 OBJS= $(SRCS:.c=.o)
