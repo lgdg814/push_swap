@@ -75,15 +75,8 @@ int main(int ac, char **av)
 	lsta = if_av_i(ac, av);
 	printcontent(lsta, 'a');
 	ft_assign_rank(lsta);
-	push(&lsta, &lstb);
+	reverse_rotate(&lsta);
 	printcontent(lsta, 'a');
-	printcontent(lstb, 'b');
-	push(&lsta, &lstb);
-	printcontent(lsta, 'a');
-	printcontent(lstb, 'b');
-	push(&lsta, &lstb);
-	printcontent(lsta, 'a');
-	printcontent(lstb, 'b');
 // 	lsta = bubble_sort(lsta);
 // 	lsta = ft_lstfirst(lsta);
 // 	printcontent(lsta, 'a');

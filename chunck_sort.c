@@ -35,13 +35,15 @@ int	ft_sqrt(int	nb)
 	return (i - 1);
 }
 
-void	chunck_sort(t_list *lst1, t_list *lst2)
-{
-	int	lstsize;
-	int	nbchunck;
-	int	i;
+// void	chunck_sort(t_list *lst1, t_list *lst2)
+// {
+// 	int	lstsize;
+// 	int	nbchunck;
+// 	int	range;
+// 	int	i;
 
-	i = 0;
-	lstsize = ft_lstsize(lst1);
-	nbchunck = ft_sqrt(lstsize);
-}
+// 	i = 0;
+// 	lstsize = ft_lstsize(lst1);
+// 	nbchunck = ft_sqrt(lstsize);
+// 	range = lstsize/nbchunck;
+// }

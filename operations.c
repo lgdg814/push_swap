@@ -6,7 +6,7 @@
 /*   By: tmaissne <tmaissne@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/11/30 19:18:40 by tmaissne         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:12:21 by tmaissne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,30 +38,19 @@ void	push(t_list **lst1, t_list **lst2)
 	ft_lstadd_front(lst2, tmp);
 }
 
-void	rotate(t_list **lst)
-{
-	t_list *tmp;
+// void	rotate(t_list **lst)
+// {
 
-	tmp = *lst;
-	if(!lst)
-		return;
-	*lst = ft_lstlast(*lst);
-	(*lst)->prev->next = NULL;
-	(*lst)->next = tmp;
-	tmp->prev = *lst;
-	(*lst)->prev = NULL;
-}
+// }
 
 void	reverse_rotate(t_list **lst)
 {
-	t_list *tmp;
+	t_list	*tmp;
 
-	tmp = *lst;
-	if(!lst)
-		return;
-	*lst = ft_lstlast(*lst);
-	(*lst)->prev->next = NULL;
-	(*lst)->next = tmp;
-	tmp->prev = *lst;
-	(*lst)->prev = NULL;
+	tmp = ft_lstlast(*lst);
+	(*lst)->prev = tmp;
+	tmp->next = *lst;
+	tmp->prev->next = NULL;
+	tmp->prev = NULL;
+	*lst = ft_lstfirst(*lst);
 }
