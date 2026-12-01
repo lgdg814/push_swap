@@ -28,40 +28,72 @@ static int	ft_sqrt(int	nb)
 	int	i;
 
 	i = 0;
-	if (nb == 1 || nb == 2)
+	if (nb == 0 || nb == 1 || nb == 2)
 		return (1);
 	while (i * i <= nb)
 		i++;
 	return (i - 1);
 }
 
-void	chunck_sort(t_list **lst1, t_list **lst2)
+static void ft_movetob(t_list **lsta, t_list **lstb, int nbchunck, int chuncksize)
 {
-	int	lstsize;
-	int	nbchunck;
 	int	rangemin;
 	int	rangemax;
 	int	i;
-	int	j;
+	int	count;
 
 	i = 0;
 	rangemin = 0;
-	lstsize = ft_lstsize(*lst1);
-	nbchunck = ft_sqrt(lstsize);
-	rangemax = lstsize/nbchunck - 1;
-	while (lst1 && i < nbchunck)
+	rangemax = (chuncksize) - 1;
+	while (*lsta && i < nbchunck)
 	{
-		j = 0;
-		while(lst1 && j < lstsize)
+		count = 0;
+		while(*lsta && count < chuncksize)
 		{
-			if(((*lst1)->rank >= rangemin) && ((*lst1)->rank <= rangemax))
-				push(lst1, lst2, true);
+			if(((*lsta)->rank >= rangemin) && ((*lsta)->rank <= rangemax))
+			{
+				push(lsta, lstb, false);
+				count++;
+			}
 			else
-				rotate(lst1, true);
-			j++;
+				rotate(lsta, true);
 		}
-		rangemin = rangemin + rangemax + 1;
-		rangemax = rangemax + rangemax + 1;
+		rangemin = chuncksize + rangemin;
+		rangemax = chuncksize + rangemax;
 		i++;
 	}
 }
+
+static void ft_movetoa(t_list **lsta, t_list **lstb, int lstsize)
+{
+	while (*lstb)
+	{
+		if(((*lstb)->rank == (lstsize - 1)))
+		{
+			push(lstb, lsta, true);
+			lstsize--;
+		}
+		else
+			rotate(lstb, false);
+	}
+}
+
+void	chunck_sort(t_list **lsta, t_list **lstb)
+{
+	int		lstsize;
+	int		nbchunck;
+	int		chuncksize;
+
+	lstsize = ft_lstsize(*lsta);
+	nbchunck = ft_sqrt(lstsize);
+	chuncksize = lstsize/nbchunck;
+	if (lstsize % nbchunck != 0)
+    	nbchunck = nbchunck + 1;
+	ft_movetob(lsta, lstb, nbchunck, chuncksize);
+	printcontent(*lsta, 'a');
+	printcontent(*lstb, 'b');
+	ft_movetoa(lsta, lstb, lstsize);
+	// printcontent(*lsta, 'a');
+	// printcontent(*lstb, 'b');
+}
+
