@@ -72,21 +72,11 @@ int main(int ac, char **av)
 	// else
 	lsta = if_av_i(ac, av);
 	printcontent(lsta, 'a');
-	printcontent(lstb, 'b');
 	ft_assign_rank(lsta);
 	printrank(lsta, 'a');
-	rotate(lsta, true);
+	chunck_sort(&lsta, &lstb);
 	printcontent(lsta, 'a');
-	rotate(lsta, true);
-	printcontent(lsta, 'a');
-	rotate(lsta, true);
-	printcontent(lsta, 'a');
-	rotate(lsta, true);
-	printcontent(lsta, 'a');
-	rotate(lsta, true);
-	printcontent(lsta, 'a');
-	// chunck_sort(&lsta, &lstb);
-	// printrank(lstb, 'b');
+	printrank(lsta, 'a');
 // 	lsta = bubble_sort(lsta);
 // 	lsta = ft_lstfirst(lsta);
 // 	printcontent(lsta, 'a');

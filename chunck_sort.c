@@ -10,7 +10,7 @@ void	ft_assign_rank(t_list *lst)
 	a = lst;
 	while(a)
 	{
-		i = 0;
+		i = 1;
 		b = lst;
 		while(b)
 		{
@@ -35,7 +35,7 @@ static int	ft_sqrt(int	nb)
 	return (i - 1);
 }
 
-static void ft_movetob(t_list **lsta, t_list **lstb, int nbchunck, int chuncksize)
+static void movetob(t_list **lsta, t_list **lstb, int nbchunck, int chuncksize)
 {
 	int	rangemin;
 	int	rangemax;
@@ -43,8 +43,8 @@ static void ft_movetob(t_list **lsta, t_list **lstb, int nbchunck, int chuncksiz
 	int	count;
 
 	i = 0;
-	rangemin = 0;
-	rangemax = (chuncksize) - 1;
+	rangemin = 1;
+	rangemax = chuncksize;
 	while (*lsta && i < nbchunck)
 	{
 		count = 0;
@@ -64,11 +64,11 @@ static void ft_movetob(t_list **lsta, t_list **lstb, int nbchunck, int chuncksiz
 	}
 }
 
-static void ft_movetoa(t_list **lsta, t_list **lstb, int lstsize)
+static void movetoa(t_list **lsta, t_list **lstb, int lstsize)
 {
 	while (*lstb)
 	{
-		if(((*lstb)->rank == (lstsize - 1)))
+		if((*lstb)->rank == lstsize)
 		{
 			push(lstb, lsta, true);
 			lstsize--;
@@ -89,11 +89,6 @@ void	chunck_sort(t_list **lsta, t_list **lstb)
 	chuncksize = lstsize/nbchunck;
 	if (lstsize % nbchunck != 0)
     	nbchunck = nbchunck + 1;
-	ft_movetob(lsta, lstb, nbchunck, chuncksize);
-	printcontent(*lsta, 'a');
-	printcontent(*lstb, 'b');
-	ft_movetoa(lsta, lstb, lstsize);
-	// printcontent(*lsta, 'a');
-	// printcontent(*lstb, 'b');
+	movetob(lsta, lstb, nbchunck, chuncksize);
+	movetoa(lsta, lstb, lstsize);
 }
-

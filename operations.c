@@ -6,7 +6,7 @@
 /*   By: tifon64 <tifon64@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/12/01 21:24:40 by tifon64          ###   ########.fr       */
+/*   Updated: 2026/12/01 22:45:37 by tifon64          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,16 +66,18 @@ void	rotate(t_list **lst, bool is_a)
 }
 
 
-void    reverse_rotate(t_list **lst, bool is_a)
+void	reverse_rotate(t_list **lst, bool is_a)
 {
-    t_list    *tmp;
+	t_list	*tmp;
 
-    tmp = ft_lstlast(*lst);
-    (*lst)->prev = tmp;
-    tmp->next = *lst;
-    tmp->prev->next = NULL;
-    tmp->prev = NULL;
-    *lst = ft_lstfirst(*lst);
+	if (!*lst || !(*lst)->next)
+		return ;
+	tmp = ft_lstlast(*lst);
+	tmp->prev->next = NULL;
+	tmp->prev = NULL;
+	tmp->next = *lst;
+	(*lst)->prev = tmp;
+	*lst = tmp;
 	if (is_a)
 		ft_printf("rra\n");
 	else
