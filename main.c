@@ -33,6 +33,7 @@ int main(int ac, char **av)
 		return (0);
 	}
 	lsta = fill_lst(ac, av);
+	reverse_rotate(&lsta, true);
 	printcontent(lsta, 'a');
 	ft_lstclear(&lsta, del);
 }

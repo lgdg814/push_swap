@@ -1,6 +1,8 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# include <stdbool.h>
+
 typedef struct s_dl_list
 {
 	int					content;
@@ -19,10 +21,10 @@ void			ft_lstdelone(t_list *lst, void (*del)(int));
 void			ft_lstclear(t_list **lst, void (*del)(int));
 void			ft_lstiter(t_list *lst, void (*f)(int));
 
-void			swap(t_list	*lst);
-void			push(t_list *lst1, t_list *lst2);
-void			rotate(t_list **lst);
-void			reverse_rotate(t_list **lst);
+void			swap(t_list	*lst, bool is_a);
+void			push(t_list **lst1, t_list **lst2, bool is_a);
+void			rotate(t_list **lst, bool is_a);
+void			reverse_rotate(t_list **lst, bool is_a);
 t_list			*parsing_to_lst(char *str);
 t_list			*if_av_i(int ac, char **av);
 t_list			*fill_lst(int ac, char	**av);
