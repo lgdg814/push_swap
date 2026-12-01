@@ -6,14 +6,15 @@
 /*   By: tmaissne <tmaissne@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/12/01 16:12:21 by tmaissne         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:25:15 by tmaissne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "libft.h"
+#include "ft_printf.h"
 
-void	swap(t_list	*lst)
+void	swap(t_list	*lst, bool is_a)
 {
 	t_list	*prev;
 	int		tmp;
@@ -25,9 +26,13 @@ void	swap(t_list	*lst)
 	tmp = prev->content;
 	prev->content = lst->content;
 	lst->content = tmp;
+	if (is_a)
+		ft_printf("sa\n");
+	else
+		ft_printf("sb\n");
 }
 
-void	push(t_list **lst1, t_list **lst2)
+void	push(t_list **lst1, t_list **lst2, bool is_a)
 {
 	t_list	*tmp;
 
@@ -36,21 +41,43 @@ void	push(t_list **lst1, t_list **lst2)
 	tmp = *lst1;
 	*lst1 = tmp->next;
 	ft_lstadd_front(lst2, tmp);
+	if (is_a)
+		ft_printf("pa\n");
+	else
+		ft_printf("pb\n");
 }
 
-// void	rotate(t_list **lst)
-// {
-
-// }
-
-void	reverse_rotate(t_list **lst)
+void	rotate(t_list **lst, bool is_a)
 {
 	t_list	*tmp;
 
+	if (!lst || (*lst)->next == NULL)
+		return;
 	tmp = ft_lstlast(*lst);
-	(*lst)->prev = tmp;
 	tmp->next = *lst;
-	tmp->prev->next = NULL;
-	tmp->prev = NULL;
+	(*lst)->next->prev = NULL;
+	(*lst)->prev = tmp;
+	(*lst)->next = NULL;
 	*lst = ft_lstfirst(*lst);
+	if(is_a)
+		ft_printf("rra\n");
+	else
+		ft_printf("rrb\n");
+}
+
+
+void    reverse_rotate(t_list **lst, bool is_a)
+{
+    t_list    *tmp;
+
+    tmp = ft_lstlast(*lst);
+    (*lst)->prev = tmp;
+    tmp->next = *lst;
+    tmp->prev->next = NULL;
+    tmp->prev = NULL;
+    *lst = ft_lstfirst(*lst);
+	if (is_a)
+		ft_printf("ra\n");
+	else
+		ft_printf("rb\n");
 }

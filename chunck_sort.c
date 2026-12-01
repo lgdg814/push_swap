@@ -23,7 +23,7 @@ void	ft_assign_rank(t_list *lst)
 	}
 }
 
-int	ft_sqrt(int	nb)
+static int	ft_sqrt(int	nb)
 {
 	int	i;
 
@@ -35,15 +35,33 @@ int	ft_sqrt(int	nb)
 	return (i - 1);
 }
 
-// void	chunck_sort(t_list *lst1, t_list *lst2)
-// {
-// 	int	lstsize;
-// 	int	nbchunck;
-// 	int	range;
-// 	int	i;
+void	chunck_sort(t_list **lst1, t_list **lst2)
+{
+	int	lstsize;
+	int	nbchunck;
+	int	rangemin;
+	int	rangemax;
+	int	i;
+	int	j;
 
-// 	i = 0;
-// 	lstsize = ft_lstsize(lst1);
-// 	nbchunck = ft_sqrt(lstsize);
-// 	range = lstsize/nbchunck;
-// }
+	i = 0;
+	rangemin = 0;
+	lstsize = ft_lstsize(*lst1);
+	nbchunck = ft_sqrt(lstsize);
+	rangemax = lstsize/nbchunck - 1;
+	while (lst1 && i < nbchunck)
+	{
+		j = 0;
+		while(lst1 && j < lstsize)
+		{
+			if(((*lst1)->rank >= rangemin) && ((*lst1)->rank <= rangemax))
+				push(lst1, lst2, true);
+			else
+				rotate(lst1, true);
+			j++;
+		}
+		rangemin = rangemin + rangemax + 1;
+		rangemax = rangemax + rangemax + 1;
+		i++;
+	}
+}
