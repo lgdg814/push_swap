@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 11:07:10 by npierre           #+#    #+#             */
-/*   Updated: 2026/11/27 18:12:46 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/01 16:12:19 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,5 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 	}
 	last = ft_lstlast(*lst);
 	last->next = new;
-	new->prev = *lst;
+	new->prev = last;
 }

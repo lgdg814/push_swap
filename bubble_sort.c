@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:48:37 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/01 11:29:27 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/01 16:21:13 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ t_list	*bubble_sort(t_list	*stack_a)
 			mistakes = true;
 			swap(stack_a, true);
 		}
-		reverse_rotate(&stack_a, true);
+		rotate(&stack_a, true);
 	}
 	if (mistakes)
 		stack_a = bubble_sort(stack_a);

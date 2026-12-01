@@ -25,6 +25,11 @@ void			swap(t_list	*lst, bool is_a);
 void			push(t_list **lst1, t_list **lst2, bool is_a);
 void			rotate(t_list **lst, bool is_a);
 void			reverse_rotate(t_list **lst, bool is_a);
+
+void			swap_all(t_list	*stack_a, t_list *stack_b);
+void			rotate_all(t_list **stack_a, t_list **stack_b);
+void			reverse_rotate_all(t_list **stack_a, t_list **stack_b);
+
 t_list			*parsing_to_lst(char *str);
 t_list			*if_av_i(int ac, char **av);
 t_list			*fill_lst(int ac, char	**av);
