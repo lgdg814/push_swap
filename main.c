@@ -1,11 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 17:58:45 by gauch             #+#    #+#             */
+/*   Updated: 2026/12/02 18:34:41 by gauch            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 #include "ft_printf.h"
 #include "libft.h"
-
-void	del(int content)
-{
-	content = 0;
-}
 
 void	printcontent(t_list *lst, char c)
 {
@@ -23,10 +30,8 @@ void	printcontent(t_list *lst, char c)
 int main(int ac, char **av)
 {
 	t_list	*lsta;
-	int	i;
 
 	lsta = NULL;
-	i = 0;
 	if(ac == 1)
 	{
 		ft_printf("Not enough arguments");
@@ -36,5 +41,5 @@ int main(int ac, char **av)
 	printcontent(lsta, 'a');
 	bubble_sort(lsta);
 	printcontent(lsta, 'a');
-	ft_lstclear(&lsta, del);
+	ft_lstclear(&lsta);
 }

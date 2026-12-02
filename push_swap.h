@@ -17,8 +17,8 @@ unsigned int	ft_lstsize(t_list *lst);
 t_list			*ft_lstlast(t_list *lst);
 t_list			*ft_lstfirst(t_list *lst);
 void			ft_lstadd_back(t_list **lst, t_list *new);
-void			ft_lstdelone(t_list *lst, void (*del)(int));
-void			ft_lstclear(t_list **lst, void (*del)(int));
+void			ft_lstdelone(t_list *lst);
+void			ft_lstclear(t_list **lst);
 void			ft_lstiter(t_list *lst, void (*f)(int));
 
 void			swap(t_list	*lst, bool is_a);

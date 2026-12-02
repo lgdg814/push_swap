@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bubble_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:48:37 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/01 16:21:13 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/02 18:47:35 by gauch            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,31 @@
 
 t_list	*bubble_sort(t_list	*stack_a)
 {
-	bool	mistakes;
 	int		tmp;
+	int		f_tmp;
 
 	tmp = stack_a->content;
-	while (stack_a->next->content != tmp)
+	f_tmp = stack_a->content;
+	rotate(&stack_a, true);
+	while (stack_a->content != tmp)
 	{
-		if (stack_a->content > stack_a->next->content)
-		{
-			mistakes = true;
-			swap(stack_a, true);
-		}
+		if(stack_a->content < f_tmp)
+			f_tmp = stack_a->content;
 		rotate(&stack_a, true);
 	}
-	if (mistakes)
-		stack_a = bubble_sort(stack_a);
+	rotate(&stack_a, true);
+	while (stack_a->content != f_tmp)
+	{
+		if (stack_a->content > stack_a->next->content)
+			swap(stack_a, true);
+		rotate(&stack_a, true);
+	}
 	return (stack_a);
 }
+// 1 2 3 5 4
+// 2 3 5 4 1
+// 3 5 4 1 2
+// 5 4 1 2 3
+// 4 5 1 2 3
+// 5 1 2 3 4
+// 1 2 3 4 5
