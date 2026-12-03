@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:58:45 by gauch             #+#    #+#             */
-/*   Updated: 2026/12/02 18:34:41 by gauch            ###   ########.fr       */
+/*   Updated: 2026/12/03 18:34:12 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int main(int ac, char **av)
 	}
 	lsta = fill_lst(ac, av);
 	printcontent(lsta, 'a');
-	bubble_sort(lsta);
+	bubble_sort(&lsta);
 	printcontent(lsta, 'a');
 	ft_lstclear(&lsta);
 }

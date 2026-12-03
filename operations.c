@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tifon64 <tifon64@student.42.fr>            +#+  +:+       +#+        */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/12/01 22:02:28 by tifon64          ###   ########.fr       */
+/*   Updated: 2026/12/03 18:31:53 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,9 +60,9 @@ void	rotate(t_list **lst, bool is_a)
 	(*lst)->next = NULL;
 	*lst = ft_lstfirst(*lst);
 	if(is_a)
-		ft_printf("rra\n");
+		ft_printf("ra\n");
 	else
-		ft_printf("rrb\n");
+		ft_printf("rb\n");
 }
 
 
@@ -77,7 +77,7 @@ void    reverse_rotate(t_list **lst, bool is_a)
     tmp->prev = NULL;
     *lst = ft_lstfirst(*lst);
 	if (is_a)
-		ft_printf("ra\n");
+		ft_printf("rra\n");
 	else
-		ft_printf("rb\n");
+		ft_printf("rrb\n");
 }
