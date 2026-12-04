@@ -3,6 +3,30 @@
 
 # include <stdbool.h>
 
+typedef	struct operations
+{
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
+}	t_count;
+
+typedef	struct flags
+{
+	int	simple;
+	int	medium;
+	int	complex;
+	int	adaptative;
+}	t_flags;
+
+
 typedef struct s_dl_list
 {
 	int					content;
