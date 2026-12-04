@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/11/30 18:26:48 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/04 16:12:42 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,24 @@ static int	is_str(char	*str)
 	return (0);
 }
 
-t_list	*fill_lst(int ac, char	**av)
+void	check_flags(char *av, t_count *flags)
+{
+	if (av[0] == '-' && av[1] == '-')
+	{
+		if (ft_strcmp(av, "--simple") == 0)
+			flags->simple = 1;
+		else if (ft_strcmp(av, "--medium") == 0)
+			flags->medium = 1;
+		else if (ft_strcmp(av, "--complex") == 0)
+			flags->complex = 1;
+		else if (ft_strcmp(av, "--adaptative") == 0)
+			flags->adaptative = 1;
+		else if (ft_strcmp(av, "--bench") == 0)
+			flags->bench = 1;
+	}
+}
+
+t_list	*fill_lst(int ac, char	**av, t_count *flags)
 {
 	t_list	*stack_a;
 	int		i;
@@ -43,6 +60,7 @@ t_list	*fill_lst(int ac, char	**av)
 	stack_a = NULL;
 	while (av[i])
 	{
+		check_flags(av[i], flags);
 		check_status = is_str(av[i]);
 		if (check_status)
 		{

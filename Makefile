@@ -10,6 +10,7 @@ SRCS=	operations.c \
 		operations_both.c \
 		parsing.c \
 		bubble_sort.c \
+		chunck_sort.c \
 		check_exec.c \
 		main.c \
 

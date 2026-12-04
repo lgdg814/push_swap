@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:55:15 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/04 12:08:41 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/04 15:49:01 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "libft.h"
 #include "ft_printf.h"
 
-void	swap_all(t_list	*stack_a, t_list *stack_b)
+void	swap_all(t_list	*stack_a, t_list *stack_b, t_count *ope_nb)
 {
 	t_list	*prev_a;
 	t_list	*prev_b;
@@ -35,9 +35,10 @@ void	swap_all(t_list	*stack_a, t_list *stack_b)
 	prev_b->content = stack_b->content;
 	stack_b->content = tmp;
 	ft_printf("ss\n");
+	ope_nb->ss += 1;
 }
 
-void	rotate_all(t_list **stack_a, t_list **stack_b)
+void	rotate_all(t_list **stack_a, t_list **stack_b, t_count *ope_nb)
 {
 	t_list	*tmp_a;
 	t_list	*tmp_b;
@@ -58,9 +59,10 @@ void	rotate_all(t_list **stack_a, t_list **stack_b)
 	(*stack_b)->next = NULL;
 	*stack_b = ft_lstfirst(*stack_b);
 	ft_printf("rr\n");
+	ope_nb->rr += 1;
 }
 
-void	reverse_rotate_all(t_list **stack_a, t_list **stack_b)
+void	reverse_rotate_all(t_list **stack_a, t_list **stack_b, t_count *ope_nb)
 {
 	t_list	*tmp_a;
 	t_list	*tmp_b;
@@ -81,4 +83,5 @@ void	reverse_rotate_all(t_list **stack_a, t_list **stack_b)
 	tmp_b->prev = NULL;
 	*stack_b = ft_lstfirst(*stack_b);
 	ft_printf("rrr\n");
+	ope_nb->rrr += 1;
 }

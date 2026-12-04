@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:51:15 by tmaissne          #+#    #+#             */
-/*   Updated: 2026/12/04 15:18:22 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/04 17:33:07 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "libft.h"
 #include "ft_printf.h"
 
-void	swap(t_list	*lst, bool is_a)
+void	swap(t_list	*lst, bool is_a, t_count *ope_nb)
 {
 	t_list	*prev;
 	int		tmp;
@@ -26,13 +26,19 @@ void	swap(t_list	*lst, bool is_a)
 	tmp = prev->content;
 	prev->content = lst->content;
 	lst->content = tmp;
-	if (is_a)
+	if(is_a)
+	{
 		ft_printf("sa\n");
+		ope_nb->sa += 1;
+	}
 	else
+	{
 		ft_printf("sb\n");
+		ope_nb->sb += 1;
+	}
 }
 
-void	push(t_list **lst1, t_list **lst2, bool is_a)
+void	push(t_list **lst1, t_list **lst2, bool is_a, t_count *ope_nb)
 {
 	t_list	*tmp;
 
@@ -41,13 +47,19 @@ void	push(t_list **lst1, t_list **lst2, bool is_a)
 	tmp = *lst1;
 	*lst1 = tmp->next;
 	ft_lstadd_front(lst2, tmp);
-	if (is_a)
+	if(is_a)
+	{
 		ft_printf("pa\n");
+		ope_nb->pa += 1;
+	}
 	else
+	{
 		ft_printf("pb\n");
+		ope_nb->pb += 1;
+	}
 }
 
-void	rotate(t_list **lst, bool is_a)
+void	rotate(t_list **lst, bool is_a, t_count *ope_nb)
 {
 	t_list	*tmp;
 
@@ -60,13 +72,19 @@ void	rotate(t_list **lst, bool is_a)
 	(*lst)->next = NULL;
 	*lst = ft_lstfirst(*lst);
 	if(is_a)
+	{
 		ft_printf("ra\n");
+		ope_nb->ra += 1;
+	}
 	else
+	{
 		ft_printf("rb\n");
+		ope_nb->rb += 1;
+	}
 }
 
 
-void	reverse_rotate(t_list **lst, bool is_a)
+void	reverse_rotate(t_list **lst, bool is_a, t_count *ope_nb)
 {
 	t_list	*tmp;
 
@@ -78,8 +96,37 @@ void	reverse_rotate(t_list **lst, bool is_a)
 	tmp->prev->next = NULL;
 	tmp->prev = NULL;
 	*lst = ft_lstfirst(*lst);
-	if (is_a)
+	if(is_a)
+	{
 		ft_printf("rra\n");
+		ope_nb->rra += 1;
+	}
 	else
+	{
 		ft_printf("rrb\n");
+		ope_nb->rrb += 1;
+	}
+}
+
+void	ft_assign_rank(t_list *lst)
+{
+	t_list	*a;
+	t_list	*b;
+	int	i;
+
+	i = 0;
+	a = lst;
+	while(a)
+	{
+		i = 1;
+		b = lst;
+		while(b)
+		{
+			if (a->content > b->content)
+				i++;
+			b = b->next;
+		}
+		a->rank = i;
+		a = a->next;
+	}
 }

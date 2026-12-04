@@ -1,27 +1,5 @@
 #include "push_swap.h"
-
-void	ft_assign_rank(t_list *lst)
-{
-	t_list	*a;
-	t_list	*b;
-	int	i;
-
-	i = 0;
-	a = lst;
-	while(a)
-	{
-		i = 1;
-		b = lst;
-		while(b)
-		{
-			if (a->content > b->content)
-				i++;
-			b = b->next;
-		}
-		a->rank = i;
-		a = a->next;
-	}
-}
+#include "libft.h"
 
 static int	ft_sqrt(int	nb)
 {
@@ -35,60 +13,64 @@ static int	ft_sqrt(int	nb)
 	return (i - 1);
 }
 
-static void movetob(t_list **lsta, t_list **lstb, int nbchunck, int chuncksize)
+static void movetob(t_list **lsta, t_list **lstb, int *tab, t_count *ope_nb)
 {
-	int	rangemin;
-	int	rangemax;
+	int	range;
 	int	i;
 	int	count;
 
 	i = 0;
-	rangemin = 1;
-	rangemax = chuncksize;
-	while (*lsta && i < nbchunck)
+	range = 0;
+	while (*lsta && i < tab[1])
 	{
 		count = 0;
-		while(*lsta && count < chuncksize)
+		while(*lsta && count < tab[0])
 		{
-			if(((*lsta)->rank >= rangemin) && ((*lsta)->rank <= rangemax))
+			if(((*lsta)->rank >= (range + 1)) && ((*lsta)->rank <= (range + tab[0])))
 			{
-				push(lsta, lstb, false);
+				push(lsta, lstb, false, ope_nb);
 				count++;
 			}
 			else
-				rotate(lsta, true);
+				rotate(lsta, true, ope_nb);
 		}
-		rangemin = chuncksize + rangemin;
-		rangemax = chuncksize + rangemax;
+		range = tab[0] + range;
 		i++;
 	}
 }
 
-static void movetoa(t_list **lsta, t_list **lstb, int lstsize)
+static void movetoa(t_list **lsta, t_list **lstb, int lstsize, t_count *ope_nb)
 {
 	while (*lstb)
 	{
 		if((*lstb)->rank == lstsize)
 		{
-			push(lstb, lsta, true);
+			push(lstb, lsta, true, ope_nb);
 			lstsize--;
 		}
 		else
-			rotate(lstb, false);
+			rotate(lstb, false, ope_nb);
 	}
 }
 
-void	chunck_sort(t_list **lsta, t_list **lstb)
+void	chunck_sort(t_list **lsta, t_list **lstb, t_count *ope_nb)
 {
 	int		lstsize;
 	int		nbchunck;
 	int		chuncksize;
+	int		*tab;
 
 	lstsize = ft_lstsize(*lsta);
 	nbchunck = ft_sqrt(lstsize);
 	chuncksize = lstsize/nbchunck;
+	tab = malloc(sizeof(int) * 2);
+	if (!tab)
+		return ;
 	if (lstsize % nbchunck != 0)
-    	nbchunck = nbchunck + 1;
-	movetob(lsta, lstb, nbchunck, chuncksize);
-	movetoa(lsta, lstb, lstsize);
+		nbchunck = nbchunck + 1;
+	tab[0] = chuncksize;
+	tab[1] = nbchunck;
+	movetob(lsta, lstb, tab, ope_nb);
+	movetoa(lsta, lstb, lstsize, ope_nb);
+	free (tab);
 }
