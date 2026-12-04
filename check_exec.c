@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/04 16:12:42 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/04 17:38:35 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static int	is_str(char	*str)
 	return (0);
 }
 
-void	check_flags(char *av, t_count *flags)
+static void	check_flags(char *av, t_count *flags)
 {
 	if (av[0] == '-' && av[1] == '-')
 	{
