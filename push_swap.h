@@ -34,8 +34,9 @@ t_list			*parsing_to_lst(char *str);
 t_list			*if_av_i(int ac, char **av);
 t_list			*fill_lst(int ac, char	**av);
 void			printcontent(t_list *lst, char c);
+void			printrank(t_list *lst, char c);
 
-t_list			*bubble_sort(t_list	*stack_a);
+void			bubble_sort(t_list	**stack_a);
 void			ft_assign_rank(t_list *lst);
 void			chunck_sort(t_list **lsta, t_list **lstb);
 // static void		ft_movetob(t_list **lsta, t_list **lstb, int nbchunck, int chuncksize);

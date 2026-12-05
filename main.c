@@ -62,7 +62,7 @@ int main(int ac, char **av)
 	lstb = NULL;
 	if(ac == 1)
 	{
-		ft_printf("Not enough arguments");
+		ft_printf("Not enough arguments\n");
 		return (0);
 	}
 	// while (av[i] && !(av[i][0] == '"'))
@@ -75,8 +75,10 @@ int main(int ac, char **av)
 	ft_assign_rank(lsta);
 	printrank(lsta, 'a');
 	chunck_sort(&lsta, &lstb);
+	// bubble_sort(&lsta);
 	printcontent(lsta, 'a');
 	printrank(lsta, 'a');
+	
 // 	lsta = bubble_sort(lsta);
 // 	lsta = ft_lstfirst(lsta);
 // 	printcontent(lsta, 'a');
