@@ -6,7 +6,7 @@
 /*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:58:45 by gauch             #+#    #+#             */
-/*   Updated: 2026/12/05 01:46:19 by gauch            ###   ########.fr       */
+/*   Updated: 2026/12/05 18:02:56 by gauch            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ bool error_flags(t_count *flags)
 	return (false);
 }
 
-static void	decide_algo(t_list *stack_a, t_list *stack_b, t_count *flags)
+static void	decide_algo(t_list **stack_a, t_list **stack_b, t_count *flags)
 {
 	if (error_flags(flags))
 	{
@@ -51,9 +51,9 @@ static void	decide_algo(t_list *stack_a, t_list *stack_b, t_count *flags)
 		return ;
 	}
 	if (flags->simple == 1)
-		bubble_sort(&stack_a, flags);
+		bubble_sort(stack_a, flags);
 	else if (flags->medium == 1)
-		chunck_sort(&stack_a, &stack_b, flags);
+		chunck_sort(stack_a, stack_b, flags);
 	// else if (flags->complex == 1)
 	// else if (flags->adaptative == 1)
 	// else if (flags->bench == 1)
@@ -78,7 +78,8 @@ int main(int ac, char **av)
 	lsta = fill_lst (ac, av, &ope_fl);
 	printcontent (lsta, 'a');
 	ft_assign_rank(lsta);
-	decide_algo (lsta, lstb, &ope_fl);
+	decide_algo (&lsta, &lstb, &ope_fl);
+	printcontent (lsta, 'a');
 	ft_lstclear (&lsta);
 	ft_lstclear (&lstb);
 	return (0);
