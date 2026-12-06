@@ -10,6 +10,7 @@ SRCS=	operations.c \
 		parsing.c \
 		chunck_sort.c \
 		bubble_sort.c \
+		radix_lsd.c \
 		main.c \
 
 OBJS= $(SRCS:.c=.o)

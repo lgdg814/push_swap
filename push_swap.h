@@ -39,6 +39,7 @@ void			printrank(t_list *lst, char c);
 void			bubble_sort(t_list	**stack_a);
 void			ft_assign_rank(t_list *lst);
 void			chunck_sort(t_list **lsta, t_list **lstb);
+void   			radix_lsd(t_list **lsta, t_list **lstb);
 // static void		ft_movetob(t_list **lsta, t_list **lstb, int nbchunck, int chuncksize);
 // static void		ft_movetoa(t_list **lsta, t_list **lstb, int lstsize);
 

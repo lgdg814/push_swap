@@ -73,9 +73,7 @@ int main(int ac, char **av)
 	lsta = if_av_i(ac, av);
 	printcontent(lsta, 'a');
 	ft_assign_rank(lsta);
-	printrank(lsta, 'a');
-	chunck_sort(&lsta, &lstb);
-	// bubble_sort(&lsta);
+	radix_lsd(&lsta, &lstb);
 	printcontent(lsta, 'a');
 	printrank(lsta, 'a');
 	
