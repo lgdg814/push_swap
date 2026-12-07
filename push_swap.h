@@ -1,9 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/07 16:37:27 by npierre           #+#    #+#             */
+/*   Updated: 2026/12/07 16:38:51 by npierre          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
 # include <stdbool.h>
 
-typedef	struct operations
+typedef struct operations
 {
 	int	sa;
 	int	sb;
@@ -22,7 +34,6 @@ typedef	struct operations
 	int	adaptative;
 	int	bench;
 }	t_count;
-
 
 typedef struct s_dl_list
 {
@@ -49,14 +60,20 @@ void			reverse_rotate(t_list **lst, bool is_a, t_count *ope_nb);
 
 void			swap_all(t_list	*stack_a, t_list *stack_b, t_count *ope_nb);
 void			rotate_all(t_list **stack_a, t_list **stack_b, t_count *ope_nb);
-void			reverse_rotate_all(t_list **stack_a, t_list **stack_b, t_count *ope_nb);
+void			reverse_rotate_all(t_list **stack_a, t_list **stack_b,
+					t_count *ope_nb);
 
 t_list			*parsing_to_lst(char *str);
 t_list			*if_av_i(int ac, char **av);
 t_list			*fill_lst(int ac, char	**av, t_count *flags);
 void			ft_assign_rank(t_list *lst);
+float			check_disorder(t_list **stack_a);
+void			decide_disorder(t_list **stack_a, t_list **stack_b,
+					float disorder, t_count *flags);
 
 void			bubble_sort(t_list	**stack_a, t_count *ope_nb);
 void			chunck_sort(t_list **lsta, t_list **lstb, t_count *ope_nb);
+void			radix_lsd(t_list **lsta, t_list **lstb, t_count *ope_nb);
+void			bench_inf(float disorder, t_count *flags);
 
 #endif

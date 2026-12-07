@@ -1,7 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   chunck_sort.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/07 16:44:23 by npierre           #+#    #+#             */
+/*   Updated: 2026/12/07 16:45:43 by npierre          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 #include "libft.h"
 
-static int	ft_sqrt(int	nb)
+static int	ft_sqrt(int nb)
 {
 	int	i;
 
@@ -13,7 +25,7 @@ static int	ft_sqrt(int	nb)
 	return (i - 1);
 }
 
-static void movetob(t_list **lsta, t_list **lstb, int *tab, t_count *ope_nb)
+static void	movetob(t_list **lsta, t_list **lstb, int *tab, t_count *ope_nb)
 {
 	int	range;
 	int	i;
@@ -24,9 +36,10 @@ static void movetob(t_list **lsta, t_list **lstb, int *tab, t_count *ope_nb)
 	while (*lsta && i < tab[1])
 	{
 		count = 0;
-		while(*lsta && count < tab[0])
+		while (*lsta && count < tab[0])
 		{
-			if(((*lsta)->rank >= (range + 1)) && ((*lsta)->rank <= (range + tab[0])))
+			if (((*lsta)->rank >= (range + 1))
+				&& ((*lsta)->rank <= (range + tab[0])))
 			{
 				push(lsta, lstb, false, ope_nb);
 				count++;
@@ -39,11 +52,11 @@ static void movetob(t_list **lsta, t_list **lstb, int *tab, t_count *ope_nb)
 	}
 }
 
-static void movetoa(t_list **lsta, t_list **lstb, int lstsize, t_count *ope_nb)
+static void	movetoa(t_list **lsta, t_list **lstb, int lstsize, t_count *ope_nb)
 {
 	while (*lstb)
 	{
-		if((*lstb)->rank == lstsize)
+		if ((*lstb)->rank == lstsize)
 		{
 			push(lstb, lsta, true, ope_nb);
 			lstsize--;
@@ -62,7 +75,7 @@ void	chunck_sort(t_list **lsta, t_list **lstb, t_count *ope_nb)
 
 	lstsize = ft_lstsize(*lsta);
 	nbchunck = ft_sqrt(lstsize);
-	chuncksize = lstsize/nbchunck;
+	chuncksize = lstsize / nbchunck;
 	tab = malloc(sizeof(int) * 2);
 	if (!tab)
 		return ;

@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:55:15 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/04 15:49:01 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/07 16:40:47 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,9 @@ void	swap_all(t_list	*stack_a, t_list *stack_b, t_count *ope_nb)
 	t_list	*prev_b;
 	int		tmp;
 
-
 	if ((!stack_a || stack_a->next == NULL)
-	|| (!stack_b || stack_b->next == NULL))
-		return;
+		|| (!stack_b || stack_b->next == NULL))
+		return ;
 	prev_a = stack_a;
 	stack_a = stack_a->next;
 	tmp = prev_a->content;
@@ -34,7 +33,7 @@ void	swap_all(t_list	*stack_a, t_list *stack_b, t_count *ope_nb)
 	tmp = prev_b->content;
 	prev_b->content = stack_b->content;
 	stack_b->content = tmp;
-	ft_printf("ss\n");
+	ft_printf(1, "ss\n");
 	ope_nb->ss += 1;
 }
 
@@ -44,8 +43,8 @@ void	rotate_all(t_list **stack_a, t_list **stack_b, t_count *ope_nb)
 	t_list	*tmp_b;
 
 	if ((!stack_a || (*stack_a)->next == NULL)
-	|| (!stack_b || (*stack_b)->next == NULL))
-		return;
+		|| (!stack_b || (*stack_b)->next == NULL))
+		return ;
 	tmp_a = ft_lstlast(*stack_a);
 	tmp_a->next = *stack_a;
 	(*stack_a)->next->prev = NULL;
@@ -58,7 +57,7 @@ void	rotate_all(t_list **stack_a, t_list **stack_b, t_count *ope_nb)
 	(*stack_b)->prev = tmp_b;
 	(*stack_b)->next = NULL;
 	*stack_b = ft_lstfirst(*stack_b);
-	ft_printf("rr\n");
+	ft_printf(1, "rr\n");
 	ope_nb->rr += 1;
 }
 
@@ -68,8 +67,8 @@ void	reverse_rotate_all(t_list **stack_a, t_list **stack_b, t_count *ope_nb)
 	t_list	*tmp_b;
 
 	if ((!stack_a || (*stack_a)->next == NULL)
-	|| (!stack_b || (*stack_b)->next == NULL))
-		return;
+		|| (!stack_b || (*stack_b)->next == NULL))
+		return ;
 	tmp_a = ft_lstlast(*stack_a);
 	(*stack_a)->prev = tmp_a;
 	tmp_a->next = *stack_a;
@@ -82,6 +81,6 @@ void	reverse_rotate_all(t_list **stack_a, t_list **stack_b, t_count *ope_nb)
 	tmp_b->prev->next = NULL;
 	tmp_b->prev = NULL;
 	*stack_b = ft_lstfirst(*stack_b);
-	ft_printf("rrr\n");
+	ft_printf(1, "rrr\n");
 	ope_nb->rrr += 1;
 }

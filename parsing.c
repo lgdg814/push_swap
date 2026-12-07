@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:00:27 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/05 01:45:56 by gauch            ###   ########.fr       */
+/*   Updated: 2026/12/07 16:39:18 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ t_list	*if_av_i(int ac, char **av)
 	lsta = NULL;
 	i = 1;
 	nb = 0;
-	while(i < ac)
+	while (i < ac)
 	{
 		if (!check_if_nb(av[i]))
 		{

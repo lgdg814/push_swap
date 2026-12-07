@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/04 17:38:35 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/07 16:46:01 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	is_str(char	*str)
 	number_count = 0;
 	while (str[i])
 	{
-		while(str[i] >= '0' && str[i] <= '9')
+		while (str[i] >= '0' && str[i] <= '9')
 			i++;
 		if (str[i] == ' ' || (str[i] >= '\t' && str[i] <= '\r'))
 			number_count += 1;

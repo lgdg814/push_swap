@@ -6,13 +6,11 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:48:37 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/04 15:52:33 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/07 16:49:10 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-#include "ft_printf.h"
 
 void	bubble_sort(t_list **stack_a, t_count *ope_nb)
 {
