@@ -6,7 +6,7 @@
 /*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/08 17:13:19 by gauch            ###   ########.fr       */
+/*   Updated: 2026/12/08 17:25:46 by gauch            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,21 +33,27 @@ static t_list	*parsing_to_lst(char *str)
 	return (stack_a);
 }
 
-static bool	is_compatible(char	*avi)
+static int	is_compatible(char	*avi)
 {
 	int	j;
 
 	j = 0;
 	while (avi[j])
 	{
+		if ((ft_strcmp(avi, "--simple") == 0)
+			|| (ft_strcmp(avi, "--medium") == 0)
+			|| (ft_strcmp(avi, "--complex") == 0)
+			|| (ft_strcmp(avi, "--adaptative") == 0)
+			|| (ft_strcmp(avi, "--bench") == 0))
+				return (0);
 		if ( ft_isdigit(avi[j]) || avi[j] == ' '
 			||(avi[j] == '-' && ft_isdigit(avi[j + 1]))
 			|| (avi[j] == '+' && ft_isdigit(avi[j + 1])))
-			j++;
+				j++;
 		else
-			return (false);
+			return (2);
 	}
-	return (true);
+	return (1);
 }
 
 static void	check_flags(char *av, t_count *flags)
@@ -67,17 +73,6 @@ static void	check_flags(char *av, t_count *flags)
 	}
 }
 
-static bool	is_flags(char *avi)
-{
-	if ((ft_strcmp(avi, "--simple") == 0)
-		|| (ft_strcmp(avi, "--medium") == 0)
-		|| (ft_strcmp(avi, "--complex") == 0)
-		|| (ft_strcmp(avi, "--adaptative") == 0)
-		|| (ft_strcmp(avi, "--bench") == 0))
-		return (true);
-	return (false);
-}
-
 t_list	*fill_lst(char	**av, t_count *flags)
 {
 	int		i;
@@ -88,21 +83,15 @@ t_list	*fill_lst(char	**av, t_count *flags)
 	full_str = " ";
 	while (av[i])
 	{
-		check_flags(av[i], flags);
-		while (is_flags(av[i]))
-		{
+		if (is_compatible(av[i]) == 0)
 			check_flags(av[i], flags);
-			i++;
-		}
-		if (error_flags(flags))
+		else if (is_compatible(av[i]) == 2)
 			return (NULL);
-		if (!is_compatible(av[i]))
+		else
 		{
-			ft_printf(1, "Error");
-			return (NULL);
+			full_str = ft_strjoin(full_str, av[i]);
+			full_str = ft_strjoin(full_str, " ");
 		}
-		full_str = ft_strjoin(full_str, av[i]);
-		full_str = ft_strjoin(full_str, " ");
 		i++;
 	}
 	stack_a = parsing_to_lst(full_str);
