@@ -3,34 +3,51 @@
 /*                                                        :::      ::::::::   */
 /*   check_exec.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/07 16:46:01 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/08 17:13:19 by gauch            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include "push_swap.h"
+#include "ft_printf.h"
 
-static int	is_str(char	*str)
+static t_list	*parsing_to_lst(char *str)
 {
-	int	i;
-	int	number_count;
+	t_list	*stack_a;
+	char	**inttab;
+	int		i;
+	int		intvar;
 
+	stack_a = NULL;
 	i = 0;
-	number_count = 0;
-	while (str[i])
+	inttab = ft_split(str, ' ');
+	while (inttab[i])
 	{
-		while (str[i] >= '0' && str[i] <= '9')
-			i++;
-		if (str[i] == ' ' || (str[i] >= '\t' && str[i] <= '\r'))
-			number_count += 1;
+		intvar = ft_atoi(inttab[i]);
+		ft_lstadd_back(&stack_a, ft_lstnew(intvar));
 		i++;
 	}
-	if (number_count >= 1)
-		return (1);
-	return (0);
+	return (stack_a);
+}
+
+static bool	is_compatible(char	*avi)
+{
+	int	j;
+
+	j = 0;
+	while (avi[j])
+	{
+		if ( ft_isdigit(avi[j]) || avi[j] == ' '
+			||(avi[j] == '-' && ft_isdigit(avi[j + 1]))
+			|| (avi[j] == '+' && ft_isdigit(avi[j + 1])))
+			j++;
+		else
+			return (false);
+	}
+	return (true);
 }
 
 static void	check_flags(char *av, t_count *flags)
@@ -50,25 +67,44 @@ static void	check_flags(char *av, t_count *flags)
 	}
 }
 
-t_list	*fill_lst(int ac, char	**av, t_count *flags)
+static bool	is_flags(char *avi)
 {
-	t_list	*stack_a;
+	if ((ft_strcmp(avi, "--simple") == 0)
+		|| (ft_strcmp(avi, "--medium") == 0)
+		|| (ft_strcmp(avi, "--complex") == 0)
+		|| (ft_strcmp(avi, "--adaptative") == 0)
+		|| (ft_strcmp(avi, "--bench") == 0))
+		return (true);
+	return (false);
+}
+
+t_list	*fill_lst(char	**av, t_count *flags)
+{
 	int		i;
-	int		check_status;
+	char	*full_str;
+	t_list	*stack_a;
 
 	i = 1;
-	stack_a = NULL;
+	full_str = " ";
 	while (av[i])
 	{
 		check_flags(av[i], flags);
-		check_status = is_str(av[i]);
-		if (check_status)
+		while (is_flags(av[i]))
 		{
-			stack_a = parsing_to_lst(av[i]);
-			return (stack_a);
+			check_flags(av[i], flags);
+			i++;
 		}
+		if (error_flags(flags))
+			return (NULL);
+		if (!is_compatible(av[i]))
+		{
+			ft_printf(1, "Error");
+			return (NULL);
+		}
+		full_str = ft_strjoin(full_str, av[i]);
+		full_str = ft_strjoin(full_str, " ");
 		i++;
 	}
-	stack_a = if_av_i(ac, av);
+	stack_a = parsing_to_lst(full_str);
 	return (stack_a);
 }

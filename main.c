@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:58:45 by gauch             #+#    #+#             */
-/*   Updated: 2026/12/07 16:48:00 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/08 16:21:44 by gauch            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ int	main(int ac, char **av)
 		ft_printf(1, "Not enough arguments");
 		return (0);
 	}
-	lsta = fill_lst (ac, av, &ope_fl);
+	lsta = fill_lst (av, &ope_fl);
 	ft_assign_rank(lsta);
 	decide_algo (&lsta, &lstb, &ope_fl);
 	ft_lstclear (&lsta);

@@ -3,13 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 17:59:47 by npierre           #+#    #+#             */
-/*   Updated: 2026/10/29 14:52:59 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/08 16:42:27 by gauch            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+
+#include "libft.h"
 int	ft_atoi(const char *nptr)
 {
 	int		i;
