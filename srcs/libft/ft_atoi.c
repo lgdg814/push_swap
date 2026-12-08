@@ -6,17 +6,17 @@
 /*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 17:59:47 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/08 16:42:27 by gauch            ###   ########.fr       */
+/*   Updated: 2026/12/08 19:17:54 by gauch            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include "libft.h"
-int	ft_atoi(const char *nptr)
+long	ft_atoi(const char *nptr)
 {
 	int		i;
 	int		sign;
-	int		res;
+	long		res;
 	char	*str;
 
 	i = 0;

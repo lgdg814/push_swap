@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench_flag.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:57:53 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/07 16:49:01 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/08 17:43:32 by gauch            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ static void	print_strat(t_count *flags, float disorder)
 	{
 		if (disorder == 0)
 		{
-			ft_printf(2, "[bench] stategy: Complex algorithm (O(n log n))\n");
+			ft_printf(2, "[bench] stategy: list already sort\n");
 			return ;
 		}
 		if (disorder < 0.2)
