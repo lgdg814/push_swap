@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/09 12:30:42 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/09 13:46:15 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,11 +66,11 @@ static bool	is_empty(char *avi)
 {
 	int	j;
 
-	j= 0;
+	j = 0;
 	while (avi[j])
 	{
 		if (ft_strchr("123456789", avi[j]))
-			break;
+			break ;
 		if (avi[j + 1] == '\0' && !ft_strchr("0123456789", avi[j]))
 			return (true);
 		j++;
@@ -92,7 +92,7 @@ static int	is_compatible(char	*avi)
 			|| (ft_strcmp(avi, "--complex") == 0)
 			|| (ft_strcmp(avi, "--adaptative") == 0)
 			|| (ft_strcmp(avi, "--bench") == 0))
-				return (0);
+			return (0);
 		if ((ft_isdigit(avi[j]) && avi[j + 1] == '-')
 			|| (ft_isdigit(avi[j]) && avi[j + 1] == '+')
 			|| is_empty(avi))
@@ -100,31 +100,14 @@ static int	is_compatible(char	*avi)
 		else if (ft_isdigit(avi[j]) || avi[j] == ' '
 			|| (avi[j] == '-' && ft_isdigit(avi[j + 1]))
 			|| (avi[j] == '+' && ft_isdigit(avi[j + 1])))
-				j++;
+			j++;
 		else
 			return (2);
 	}
 	return (1);
 }
 
-static void	check_flags(char *av, t_count *flags)
-{
-	if (av[0] == '-' && av[1] == '-')
-	{
-		if (ft_strcmp(av, "--simple") == 0)
-			flags->simple = 1;
-		else if (ft_strcmp(av, "--medium") == 0)
-			flags->medium = 1;
-		else if (ft_strcmp(av, "--complex") == 0)
-			flags->complex = 1;
-		else if (ft_strcmp(av, "--adaptative") == 0)
-			flags->adaptative = 1;
-		else if (ft_strcmp(av, "--bench") == 0)
-			flags->bench = 1;
-	}
-}
-
-t_list	*fill_lst(char	**av, t_count *flags)
+t_list	*fill_lst(char **av, t_count *flags)
 {
 	int		i;
 	char	*full_str;

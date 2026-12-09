@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/09 12:19:09 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/09 13:45:44 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,11 +63,11 @@ static bool	is_empty(char *avi)
 {
 	int	j;
 
-	j= 0;
+	j = 0;
 	while (avi[j])
 	{
 		if (ft_strchr("123456789", avi[j]))
-			break;
+			break ;
 		if (avi[j + 1] == '\0' && !ft_strchr("0123456789", avi[j]))
 			return (true);
 		j++;
@@ -89,14 +89,14 @@ static int	is_compatible(char	*avi)
 			|| (ft_strcmp(avi, "--complex") == 0)
 			|| (ft_strcmp(avi, "--adaptative") == 0)
 			|| (ft_strcmp(avi, "--bench") == 0))
-				return (0);
+			return (0);
 		if ((ft_isdigit(avi[j]) && avi[j + 1] == '-')
 			|| (ft_isdigit(avi[j]) && avi[j + 1] == '+'))
 			return (2);
 		else if (ft_isdigit(avi[j]) || avi[j] == ' '
 			|| (avi[j] == '-' && ft_isdigit(avi[j + 1]))
 			|| (avi[j] == '+' && ft_isdigit(avi[j + 1])))
-				j++;
+			j++;
 		else
 			return (2);
 	}

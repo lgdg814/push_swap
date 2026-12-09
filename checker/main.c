@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:01:53 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/09 12:08:19 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/09 13:45:07 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,7 @@ static bool	check_struct(t_list **stack_a)
 	}
 	return (true);
 }
+
 void	print_error(t_list *stack_a, t_list *stack_b)
 {
 	if (!check_struct(&stack_a) || stack_b)
@@ -88,7 +89,7 @@ int	main(int ac, char **av)
 	if (!stack_a)
 		return (0);
 	line = get_next_line(0);
-	while(line)
+	while (line)
 	{
 		exec_op(line, &stack_a, &stack_b);
 		line = get_next_line(0);

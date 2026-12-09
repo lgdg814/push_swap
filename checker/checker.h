@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:00:31 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/09 11:54:03 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/09 13:45:21 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,5 @@ void			rotate_all_check(t_list **stack_a, t_list **stack_b);
 void			reverse_rotate_all_check(t_list **stack_a, t_list **stack_b);
 
 t_list			*fill_lst_checker(char	**av);
-
 
 #endif

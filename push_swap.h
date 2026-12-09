@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:37:27 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/08 16:21:29 by gauch            ###   ########.fr       */
+/*   Updated: 2026/12/09 13:47:59 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,8 +63,8 @@ void			rotate_all(t_list **stack_a, t_list **stack_b, t_count *ope_nb);
 void			reverse_rotate_all(t_list **stack_a, t_list **stack_b,
 					t_count *ope_nb);
 
-t_list	*fill_lst(char	**av, t_count *flags);
-bool			error_flags(t_count *flags);
+t_list			*fill_lst(char	**av, t_count *flags);
+void			check_flags(char *av, t_count *flags);
 void			ft_assign_rank(t_list *lst);
 float			check_disorder(t_list **stack_a);
 void			decide_disorder(t_list **stack_a, t_list **stack_b,

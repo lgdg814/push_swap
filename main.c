@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:58:45 by gauch             #+#    #+#             */
-/*   Updated: 2026/12/09 12:08:38 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/09 13:47:55 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "ft_printf.h"
 #include "libft.h"
 
-bool	error_flags(t_count *flags)
+static bool	error_flags(t_count *flags)
 {
 	if (flags->simple == 1 && (flags->medium == 1
 			|| flags->complex == 1 || flags->adaptative == 1))
@@ -29,6 +29,23 @@ bool	error_flags(t_count *flags)
 			|| flags->complex == 1 || flags->simple == 1))
 		return (true);
 	return (false);
+}
+
+void	check_flags(char *av, t_count *flags)
+{
+	if (av[0] == '-' && av[1] == '-')
+	{
+		if (ft_strcmp(av, "--simple") == 0)
+			flags->simple = 1;
+		else if (ft_strcmp(av, "--medium") == 0)
+			flags->medium = 1;
+		else if (ft_strcmp(av, "--complex") == 0)
+			flags->complex = 1;
+		else if (ft_strcmp(av, "--adaptative") == 0)
+			flags->adaptative = 1;
+		else if (ft_strcmp(av, "--bench") == 0)
+			flags->bench = 1;
+	}
 }
 
 static void	decide_algo(t_list **stack_a, t_list **stack_b, t_count *flags)
