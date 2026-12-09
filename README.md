@@ -134,12 +134,12 @@ The bonus part has been realise without any Ai or documentation help excepting t
 
 ## sorting algorithms
 
-| complexity class | algorithms     | how it work                                                                                                                                                                                                                   | why this algorithm                                                           |
+| complexity class | algorithms     | how it work | why this algorithm |
 | ---------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| simple           | selection_sort | it takes the position of the min number and find the fastest way of putting it in stack_b, then push back to stack_a the already sorted content of stack_b                                                                    | fast and efficient when there is a low disorder                              |
-| medium           | chunk_sort     | it divides the numbers of stack_a between √n chunks and begin the sorting by putting each chunks in stack_b,then it find the max in stack_b and push everything in stack_a in descending order using the ranks of each number | best for moderate disorder                                                   |
-| complex          | radix_lsd      | it compares each bit of each ranks and push to stack_b if the bit is 0, then it push back to stack_a and repeat the operations for each bit                                                                                   | reliable and predictable and is most efficient when there is a huge disorder |
-| disorder based   | Adaptative     | choose the best algorithm based on the disorder                                                                                                                                                                               |                                                                              |
+| simple | selection_sort | it takes the position of the min number and find the fastest way of putting it in stack_b, then push back to stack_a the already sorted content of stack_b | fast and efficient when there is a low disorder |
+| medium | chunk_sort | it divides the numbers of stack_a between √n chunks and begin the sorting by putting each chunks in stack_b,then it find the max in stack_b and push everything in stack_a in descending order using the ranks of each number | best for moderate disorder |
+| complex | radix_lsd | it compares each bit of each ranks and push to stack_b if the bit is 0, then it push back to stack_a and repeat the operations for each bit | reliable and predictable and is most efficient when there is a huge disorder |
+| disorder based | Adaptative | choose the best algorithm based on the disorder | it does not requires to manually chose the best algorithm |
 
 ## operators
 
