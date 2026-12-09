@@ -8,7 +8,7 @@ FT= ft
 LIBFT= srcs/libft/libft.a
 SRCS=	operations.c \
 		operations_both.c \
-		bubble_sort.c \
+		selection_sort.c \
 		chunck_sort.c \
 		radix_lsd.c \
 		parsing.c \

@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:48:11 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/07 16:49:22 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/09 18:04:52 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	decide_disorder(t_list **stack_a, t_list **stack_b,
 		return ;
 	if (disorder < 0.2)
 	{
-		bubble_sort(stack_a, flags);
+		selection_sort(stack_a, stack_b, flags);
 		return ;
 	}
 	else if (disorder >= 0.2 && disorder < 0.5)

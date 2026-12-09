@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:58:45 by gauch             #+#    #+#             */
-/*   Updated: 2026/12/09 13:47:55 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/09 18:04:58 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ static void	decide_algo(t_list **stack_a, t_list **stack_b, t_count *flags)
 	}
 	disorder = check_disorder(stack_a);
 	if (flags->simple == 1)
-		bubble_sort(stack_a, flags);
+		selection_sort(stack_a, stack_b, flags);
 	else if (flags->medium == 1)
 		chunck_sort(stack_a, stack_b, flags);
 	else if (flags->complex == 1)
