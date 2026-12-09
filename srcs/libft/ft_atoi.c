@@ -3,21 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 17:59:47 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/08 19:17:54 by gauch            ###   ########.fr       */
+/*   Updated: 2026/12/09 19:08:39 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "libft.h"
-long	ft_atoi(const char *nptr)
+
+long long	ft_atoi(const char *nptr)
 {
-	int		i;
-	int		sign;
-	long		res;
-	char	*str;
+	int				i;
+	int				sign;
+	long long		res;
+	char			*str;
 
 	i = 0;
 	res = 0;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   radix_lsd.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tmaissne <tmaissne@student.42.fr>          +#+  +:+       +#+        */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:36:41 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/07 19:29:58 by tmaissne         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:51:03 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,23 +47,26 @@ static void	pushbacktoa(t_list **lsta, t_list **lstb, t_count *ope_nb)
 void	radix_lsd(t_list **lsta, t_list **lstb, t_count *ope_nb)
 {
 	int	i;
-	int	j;
 	int	len;
 	int	nbbits;
 
 	len = ft_lstsize(*lsta);
+	if (len <= 5)
+		selection_sort(lsta, lstb, ope_nb);
+	if (len <= 5)
+		return ;
 	nbbits = find_nbbits(len);
 	i = 0;
 	while (*lsta && i < nbbits)
 	{
-		j = 0;
-		while (*lsta && j < len)
+		len = ft_lstsize(*lsta);
+		while (*lsta && len > 0)
 		{
 			if ((((*lsta)->rank >> i) & 1) == 0)
 				push (lsta, lstb, false, ope_nb);
 			else
 				rotate (lsta, true, ope_nb);
-			j++;
+			len--;
 		}
 		pushbacktoa (lsta, lstb, ope_nb);
 		i++;

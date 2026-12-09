@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:44:23 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/07 16:45:43 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/09 18:48:12 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,11 @@ void	chunck_sort(t_list **lsta, t_list **lstb, t_count *ope_nb)
 	int		*tab;
 
 	lstsize = ft_lstsize(*lsta);
+	if (lstsize <= 5)
+	{
+		selection_sort(lsta, lstb, ope_nb);
+		return ;
+	}
 	nbchunck = ft_sqrt(lstsize);
 	chuncksize = lstsize / nbchunck;
 	tab = malloc(sizeof(int) * 2);

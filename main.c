@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:58:45 by gauch             #+#    #+#             */
-/*   Updated: 2026/12/09 18:04:58 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/09 19:27:05 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ int	main(int ac, char **av)
 	ft_memset(&ope_fl, 0, sizeof(t_count));
 	if (ac == 1)
 	{
-		ft_printf(2, "Not enough arguments\n");
+		ft_printf(2, "Error\n");
 		return (0);
 	}
 	lsta = fill_lst (av, &ope_fl);

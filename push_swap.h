@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:37:27 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/09 18:04:07 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/09 19:11:08 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,8 @@ float			check_disorder(t_list **stack_a);
 void			decide_disorder(t_list **stack_a, t_list **stack_b,
 					float disorder, t_count *flags);
 
-void	selection_sort(t_list **stack_a, t_list **stack_b, t_count *ope_nb);
+void			selection_sort(t_list **stack_a, t_list **stack_b,
+					t_count *ope_nb);
 void			chunck_sort(t_list **lsta, t_list **lstb, t_count *ope_nb);
 void			radix_lsd(t_list **lsta, t_list **lstb, t_count *ope_nb);
 void			bench_inf(float disorder, t_count *flags);

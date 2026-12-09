@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:48:37 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/09 18:02:48 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/09 19:11:43 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ static int	search_minimum(t_list *stack_a)
 	i = 0;
 	j = 0;
 	content = stack_a->content;
-	while(stack_a)
+	while (stack_a)
 	{
-		if(stack_a->content < content)
+		if (stack_a->content < content)
 		{
 			content = stack_a->content;
 			i = j;
@@ -34,9 +34,8 @@ static int	search_minimum(t_list *stack_a)
 	}
 	if (i > j / 2)
 		i = -i;
-	return(i);
+	return (i);
 }
-
 
 static void	push_min_tob(t_list **stack_a, t_list **stack_b, t_count *ope_nb)
 {
@@ -59,11 +58,10 @@ static void	push_min_tob(t_list **stack_a, t_list **stack_b, t_count *ope_nb)
 
 void	selection_sort(t_list **stack_a, t_list **stack_b, t_count *ope_nb)
 {
-	while((*stack_a)->next->next != NULL)
+	while ((*stack_a)->next->next != NULL)
 		push_min_tob(stack_a, stack_b, ope_nb);
-	if((*stack_a)->content > (*stack_a)->next->content)
+	if ((*stack_a)->content > (*stack_a)->next->content)
 		swap(*stack_a, true, ope_nb);
-	while(*stack_b)
+	while (*stack_b)
 		push(stack_b, stack_a, true, ope_nb);
-
 }

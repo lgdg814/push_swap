@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/09 13:46:15 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/09 19:23:52 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,10 @@ t_list	*verify_struct(t_list **stack_a)
 
 static t_list	*parsing_to_lst(char *str)
 {
-	t_list	*stack_a;
-	char	**inttab;
-	int		i;
-	long	intvar;
+	t_list		*stack_a;
+	char		**inttab;
+	int			i;
+	long long	intvar;
 
 	stack_a = NULL;
 	i = 0;
