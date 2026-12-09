@@ -24,6 +24,8 @@ operators by **tmaissne**.
 
 flags and disorder gestion by **npierre**.
 
+Readme by **tmaissne** and **npierre**.
+
 general structure by **tmaissne** and **npierre**.
 
 # Instructions
