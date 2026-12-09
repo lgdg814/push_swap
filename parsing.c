@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check_exec.c                                       :+:      :+:    :+:   */
+/*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/08 19:18:48 by gauch            ###   ########.fr       */
+/*   Updated: 2026/12/09 12:30:42 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,10 @@ t_list	*verify_struct(t_list **stack_a)
 		while (tmp_next)
 		{
 			if (tmp->content == tmp_next->content)
+			{
+				ft_printf(2, "Error\n");
 				return (NULL);
+			}
 			tmp_next = tmp_next->next;
 		}
 		tmp = tmp->next;
@@ -48,12 +51,31 @@ static t_list	*parsing_to_lst(char *str)
 	{
 		intvar = ft_atoi(inttab[i]);
 		if (intvar > 2147483647 || intvar < -2147483648)
+		{
+			ft_printf(2, "Error\n");
 			return (NULL);
+		}
 		ft_lstadd_back(&stack_a, ft_lstnew(intvar));
 		i++;
 	}
 	stack_a = verify_struct(&stack_a);
 	return (stack_a);
+}
+
+static bool	is_empty(char *avi)
+{
+	int	j;
+
+	j= 0;
+	while (avi[j])
+	{
+		if (ft_strchr("123456789", avi[j]))
+			break;
+		if (avi[j + 1] == '\0' && !ft_strchr("0123456789", avi[j]))
+			return (true);
+		j++;
+	}
+	return (false);
 }
 
 static int	is_compatible(char	*avi)
@@ -65,15 +87,6 @@ static int	is_compatible(char	*avi)
 		return (2);
 	while (avi[j])
 	{
-		if (ft_strchr("123456789", avi[j]))
-			break;
-		if (avi[j + 1] == '\0' && !ft_strchr("0123456789", avi[j]))
-			return (2);
-		j++;
-	}
-	j= 0;
-	while (avi[j])
-	{
 		if ((ft_strcmp(avi, "--simple") == 0)
 			|| (ft_strcmp(avi, "--medium") == 0)
 			|| (ft_strcmp(avi, "--complex") == 0)
@@ -81,7 +94,8 @@ static int	is_compatible(char	*avi)
 			|| (ft_strcmp(avi, "--bench") == 0))
 				return (0);
 		if ((ft_isdigit(avi[j]) && avi[j + 1] == '-')
-			|| (ft_isdigit(avi[j]) && avi[j + 1] == '+'))
+			|| (ft_isdigit(avi[j]) && avi[j + 1] == '+')
+			|| is_empty(avi))
 			return (2);
 		else if (ft_isdigit(avi[j]) || avi[j] == ' '
 			|| (avi[j] == '-' && ft_isdigit(avi[j + 1]))
@@ -123,7 +137,10 @@ t_list	*fill_lst(char	**av, t_count *flags)
 		if (is_compatible(av[i]) == 0)
 			check_flags(av[i], flags);
 		else if (is_compatible(av[i]) == 2)
+		{
+			ft_printf(2, "Error\n");
 			return (NULL);
+		}
 		else
 		{
 			full_str = ft_strjoin(full_str, av[i]);

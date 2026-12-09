@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gauch <gauch@student.42.fr>                +#+  +:+       +#+        */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:58:45 by gauch             #+#    #+#             */
-/*   Updated: 2026/12/08 19:09:28 by gauch            ###   ########.fr       */
+/*   Updated: 2026/12/09 12:08:38 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,10 +71,7 @@ int	main(int ac, char **av)
 	}
 	lsta = fill_lst (av, &ope_fl);
 	if (!lsta)
-	{
-		ft_printf(2, "Error\n");
-		return(1);
-	}
+		return (0);
 	ft_assign_rank(lsta);
 	decide_algo (&lsta, &lstb, &ope_fl);
 	ft_lstclear (&lsta);

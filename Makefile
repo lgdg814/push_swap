@@ -11,7 +11,7 @@ SRCS=	operations.c \
 		bubble_sort.c \
 		chunck_sort.c \
 		radix_lsd.c \
-		check_exec.c \
+		parsing.c \
 		check_disorder.c \
 		bench_flag.c \
 		main.c \

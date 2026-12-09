@@ -1,0 +1,80 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/11 15:43:12 by gauch             #+#    #+#             */
+/*   Updated: 2026/11/20 15:18:22 by npierre          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "get_next_line.h"
+
+static char	*create_stash(int fd, char *stat)
+{
+	int			bytes;
+	char		*buffer;
+	char		*tmp;
+
+	buffer = ft_calloc(sizeof(char), BUFFER_SIZE + 1);
+	if (!buffer)
+		return (NULL);
+	bytes = 1;
+	while (bytes > 0 && ft_strchr_nl(stat) == 0)
+	{
+		bytes = read(fd, buffer, BUFFER_SIZE);
+		if (bytes < 0)
+		{
+			free (buffer);
+			free (stat);
+			return (NULL);
+		}
+		buffer[bytes] = '\0';
+		tmp = ft_strjoin(stat, buffer);
+		free (stat);
+		stat = tmp;
+	}
+	free (buffer);
+	return (stat);
+}
+
+static char	*stat_verif(int fd, char *stat)
+{
+	if (ft_strchr_nl(stat) == 0)
+		stat = create_stash(fd, stat);
+	if (!stat || stat[0] == '\0')
+	{
+		free (stat);
+		stat = NULL;
+	}
+	return (stat);
+}
+
+char	*get_next_line(int fd)
+{
+	static char	*stat;
+	char		*line;
+	char		*tmp;
+	int			i;
+	int			j;
+
+	i = 0;
+	j = 0;
+	if (fd < 0 || BUFFER_SIZE < 1)
+		return (NULL);
+	stat = stat_verif(fd, stat);
+	if (!stat)
+		return (NULL);
+	while (stat[i] && stat[i] != '\n')
+		i++;
+	if (stat[i] == '\n')
+		i++;
+	j = ft_strlen(stat);
+	line = ft_substr(stat, 0, i);
+	tmp = ft_substr(stat, i, j);
+	free (stat);
+	stat = tmp;
+	return (line);
+}
