@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/09 13:45:44 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/10 18:51:38 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ t_list	*verify_struct(t_list **stack_a)
 			if (tmp->content == tmp_next->content)
 			{
 				ft_printf(2, "Error\n");
+				ft_lstclear (stack_a);
 				return (NULL);
 			}
 			tmp_next = tmp_next->next;
@@ -39,10 +40,10 @@ t_list	*verify_struct(t_list **stack_a)
 
 static t_list	*parsing_to_lst(char *str)
 {
-	t_list	*stack_a;
-	char	**inttab;
-	int		i;
-	long	intvar;
+	t_list		*stack_a;
+	char		**inttab;
+	int			i;
+	long long	intvar;
 
 	stack_a = NULL;
 	i = 0;
@@ -51,11 +52,17 @@ static t_list	*parsing_to_lst(char *str)
 	{
 		intvar = ft_atoi(inttab[i]);
 		if (intvar > 2147483647 || intvar < -2147483648)
+		{
+			free_for_error(inttab[i]);
+			free (inttab);
 			return (NULL);
+		}
 		ft_lstadd_back(&stack_a, ft_lstnew(intvar));
+		free(inttab[i]);
 		i++;
 	}
 	stack_a = verify_struct(&stack_a);
+	free (inttab);
 	return (stack_a);
 }
 
@@ -80,18 +87,13 @@ static int	is_compatible(char	*avi)
 	int	j;
 
 	j = 0;
-	if (is_empty(avi) || !avi[j])
+	if (!avi[j])
 		return (2);
 	while (avi[j])
 	{
-		if ((ft_strcmp(avi, "--simple") == 0)
-			|| (ft_strcmp(avi, "--medium") == 0)
-			|| (ft_strcmp(avi, "--complex") == 0)
-			|| (ft_strcmp(avi, "--adaptative") == 0)
-			|| (ft_strcmp(avi, "--bench") == 0))
-			return (0);
 		if ((ft_isdigit(avi[j]) && avi[j + 1] == '-')
-			|| (ft_isdigit(avi[j]) && avi[j + 1] == '+'))
+			|| (ft_isdigit(avi[j]) && avi[j + 1] == '+')
+			|| is_empty(avi))
 			return (2);
 		else if (ft_isdigit(avi[j]) || avi[j] == ' '
 			|| (avi[j] == '-' && ft_isdigit(avi[j + 1]))
@@ -103,19 +105,19 @@ static int	is_compatible(char	*avi)
 	return (1);
 }
 
-t_list	*fill_lst_checker(char	**av)
+t_list	*fill_lst_checker(char **av)
 {
 	int		i;
 	char	*full_str;
 	t_list	*stack_a;
 
 	i = 1;
-	full_str = " ";
+	full_str = NULL;
 	while (av[i])
 	{
 		if (is_compatible(av[i]) == 2)
 		{
-			ft_printf(2, "Error\n");
+			free_for_error(full_str);
 			return (NULL);
 		}
 		else
@@ -126,5 +128,6 @@ t_list	*fill_lst_checker(char	**av)
 		i++;
 	}
 	stack_a = parsing_to_lst(full_str);
+	free (full_str);
 	return (stack_a);
 }

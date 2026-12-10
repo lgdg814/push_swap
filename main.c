@@ -6,13 +6,19 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:58:45 by gauch             #+#    #+#             */
-/*   Updated: 2026/12/10 17:04:05 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/10 18:22:56 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "ft_printf.h"
 #include "libft.h"
+
+void	free_for_error(void *content)
+{
+	ft_printf(2, "Error\n");
+	free (content);
+}
 
 static bool	error_flags(t_count *flags)
 {

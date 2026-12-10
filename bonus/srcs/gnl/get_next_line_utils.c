@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 15:43:17 by gauch             #+#    #+#             */
-/*   Updated: 2026/11/17 11:32:48 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/10 18:16:17 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ char	*ft_strjoin(const char *s1, const char *s2)
 	if (!s2)
 		return (NULL);
 	len1 = ft_strlen(s1);
-	strc = malloc(sizeof(char) * len1 + ft_strlen(s2) + 1);
+	strc = malloc(sizeof(char) * (len1 + ft_strlen(s2) + 1));
 	if (!strc)
 		return (NULL);
 	while (i < len1)
@@ -115,5 +115,6 @@ char	*ft_strjoin(const char *s1, const char *s2)
 	while (s2[j])
 		strc[i++] = s2[j++];
 	strc[i] = '\0';
+	free((char *)s1);
 	return (strc);
 }

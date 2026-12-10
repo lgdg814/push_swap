@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 17:07:15 by gauch             #+#    #+#             */
-/*   Updated: 2026/10/29 15:02:26 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/10 18:02:55 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 
 	i = 0;
 	j = 0;
-	if (!s1 || !s2)
+	if (!s2)
 		return (NULL);
 	strc = malloc(sizeof(char) * ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (!strc)
@@ -37,5 +37,6 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		j++;
 	}
 	strc[i] = '\0';
+	free ((char *)s1);
 	return (strc);
 }

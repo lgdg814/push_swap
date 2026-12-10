@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/09 19:23:52 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/10 18:24:23 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ t_list	*verify_struct(t_list **stack_a)
 			if (tmp->content == tmp_next->content)
 			{
 				ft_printf(2, "Error\n");
+				ft_lstclear (stack_a);
 				return (NULL);
 			}
 			tmp_next = tmp_next->next;
@@ -52,13 +53,16 @@ static t_list	*parsing_to_lst(char *str)
 		intvar = ft_atoi(inttab[i]);
 		if (intvar > 2147483647 || intvar < -2147483648)
 		{
-			ft_printf(2, "Error\n");
+			free_for_error(inttab[i]);
+			free (inttab);
 			return (NULL);
 		}
 		ft_lstadd_back(&stack_a, ft_lstnew(intvar));
+		free(inttab[i]);
 		i++;
 	}
 	stack_a = verify_struct(&stack_a);
+	free (inttab);
 	return (stack_a);
 }
 
@@ -114,14 +118,14 @@ t_list	*fill_lst(char **av, t_count *flags)
 	t_list	*stack_a;
 
 	i = 1;
-	full_str = " ";
+	full_str = NULL;
 	while (av[i])
 	{
 		if (is_compatible(av[i]) == 0)
 			check_flags(av[i], flags);
 		else if (is_compatible(av[i]) == 2)
 		{
-			ft_printf(2, "Error\n");
+			free_for_error(full_str);
 			return (NULL);
 		}
 		else
@@ -132,5 +136,6 @@ t_list	*fill_lst(char **av, t_count *flags)
 		i++;
 	}
 	stack_a = parsing_to_lst(full_str);
+	free (full_str);
 	return (stack_a);
 }
