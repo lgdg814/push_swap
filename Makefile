@@ -6,7 +6,7 @@ ARFLAGS= rcs
 INCLUDES= .
 FT= ft
 LIBFT= srcs/libft/libft.a
-BONUS= checker
+BONUS= bonus
 SRCS=	operations.c \
 		operations_both.c \
 		selection_sort.c \
@@ -33,8 +33,7 @@ $(LIBFT): srcs
 	@make --silent -C srcs/libft
 
 bonus: $(BONUS)
-	@make --silent -C srcs/libft
-	@make --silent -C checker
+	@make --silent -C bonus
 
 %.o: %.c
 	@echo "\e[33mcompilation completed\e[0m for:" $<
@@ -44,7 +43,7 @@ clean:
 	@echo "\e[1;95mcleaning\e[0m files"
 	@rm -f $(OBJS)
 	@make --silent -C srcs/libft clean
-	@make --silent -C checker clean
+	@make --silent -C bonus clean
 
 fclean:
 	@echo "----------------------------------------------"
@@ -54,6 +53,7 @@ fclean:
 	@echo "----------------------------------------------"
 	@rm -f $(NAME)
 	@make --silent -C srcs/libft fclean
+	@make --silent -C bonus fclean
 
 re: fclean all
 
