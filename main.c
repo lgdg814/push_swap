@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:58:45 by gauch             #+#    #+#             */
-/*   Updated: 2026/12/10 14:39:29 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/10 17:04:05 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,23 +75,20 @@ static void	decide_algo(t_list **stack_a, t_list **stack_b, t_count *flags)
 int	main(int ac, char **av)
 {
 	t_list	*stack_a;
-	t_list	*lstb;
+	t_list	*stack_b;
 	t_count	ope_fl;
 
 	stack_a = NULL;
-	lstb = NULL;
+	stack_b = NULL;
 	ft_memset(&ope_fl, 0, sizeof(t_count));
 	if (ac == 1)
-	{
-		ft_printf(2, "Error\n");
 		return (0);
-	}
 	stack_a = fill_lst (av, &ope_fl);
 	if (!stack_a)
 		return (0);
 	ft_assign_rank(stack_a);
-	decide_algo (&stack_a, &lstb, &ope_fl);
+	decide_algo (&stack_a, &stack_b, &ope_fl);
 	ft_lstclear (&stack_a);
-	ft_lstclear (&lstb);
+	ft_lstclear (&stack_b);
 	return (0);
 }

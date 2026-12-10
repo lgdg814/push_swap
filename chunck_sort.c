@@ -6,12 +6,36 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:44:23 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/09 18:48:12 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/10 17:01:22 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "libft.h"
+
+static int	search_maximum(t_list *stack_a)
+{
+	int	i;
+	int	j;
+	int	content;
+
+	i = 0;
+	j = 0;
+	content = stack_a->content;
+	while (stack_a)
+	{
+		if (stack_a->content > content)
+		{
+			content = stack_a->content;
+			i = j;
+		}
+		stack_a = stack_a->next;
+		j++;
+	}
+	if (i > j / 2)
+		i = -i;
+	return (i);
+}
 
 static int	ft_sqrt(int nb)
 {
@@ -52,18 +76,23 @@ static void	movetob(t_list **lsta, t_list **lstb, int *tab, t_count *ope_nb)
 	}
 }
 
-static void	movetoa(t_list **lsta, t_list **lstb, int lstsize, t_count *ope_nb)
+static void	movetoa(t_list **lsta, t_list **lstb, t_count *ope_nb)
 {
-	while (*lstb)
+	int	i;
+
+	i = search_maximum(*lstb);
+	if (i >= 0)
 	{
-		if ((*lstb)->rank == lstsize)
-		{
-			push(lstb, lsta, true, ope_nb);
-			lstsize--;
-		}
-		else
+		while (i--)
 			rotate(lstb, false, ope_nb);
 	}
+	else
+	{
+		i = i + ft_lstsize(*lstb);
+		while (i--)
+			reverse_rotate(lstb, false, ope_nb);
+	}
+	push(lstb, lsta, true, ope_nb);
 }
 
 void	chunck_sort(t_list **lsta, t_list **lstb, t_count *ope_nb)
@@ -89,6 +118,7 @@ void	chunck_sort(t_list **lsta, t_list **lstb, t_count *ope_nb)
 	tab[0] = chuncksize;
 	tab[1] = nbchunck;
 	movetob(lsta, lstb, tab, ope_nb);
-	movetoa(lsta, lstb, lstsize, ope_nb);
+	while (*lstb)
+		movetoa(lsta, lstb, ope_nb);
 	free (tab);
 }
