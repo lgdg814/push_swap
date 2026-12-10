@@ -1,6 +1,6 @@
 NAME= checker
 CC= cc
-CFLAGS= -Wall -Werror -Wextra -g
+CFLAGS= -Wall -Werror -Wextra
 AR= ar
 ARFLAGS= rcs
 INCLUDES= .
@@ -11,6 +11,7 @@ SRCS=	parsing_checker.c \
 		srcs/gnl/get_next_line_utils.c \
 		operations_check.c \
 		operations_both_check.c \
+		../clear.c \
 		main.c \
 
 OBJS= $(SRCS:.c=.o)

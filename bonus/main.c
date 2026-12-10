@@ -6,19 +6,13 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:01:53 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/10 18:52:46 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/10 19:42:35 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 #include "../libft.h"
 #include "../ft_printf.h"
-
-void	free_for_error(void *content)
-{
-	ft_printf(2, "Error\n");
-	free (content);
-}
 
 static void	exec_op(char *line, t_list **stack_a, t_list **stack_b)
 {

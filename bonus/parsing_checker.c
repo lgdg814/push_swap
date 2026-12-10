@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/10 18:51:38 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/10 19:47:38 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,16 +53,16 @@ static t_list	*parsing_to_lst(char *str)
 		intvar = ft_atoi(inttab[i]);
 		if (intvar > 2147483647 || intvar < -2147483648)
 		{
-			free_for_error(inttab[i]);
-			free (inttab);
+			free_all(inttab);
+			ft_lstclear (&stack_a);
+			ft_printf(2, "Error\n");
 			return (NULL);
 		}
 		ft_lstadd_back(&stack_a, ft_lstnew(intvar));
-		free(inttab[i]);
 		i++;
 	}
 	stack_a = verify_struct(&stack_a);
-	free (inttab);
+	free_all(inttab);
 	return (stack_a);
 }
 

@@ -1,6 +1,6 @@
 NAME= push_swap
 CC= cc
-CFLAGS= -Wall -Werror -Wextra -g
+CFLAGS= -Wall -Werror -Wextra
 AR= ar
 ARFLAGS= rcs
 INCLUDES= .
@@ -15,6 +15,7 @@ SRCS=	operations.c \
 		parsing.c \
 		check_disorder.c \
 		bench_flag.c \
+		clear.c \
 		main.c \
 
 OBJS= $(SRCS:.c=.o)
