@@ -144,7 +144,7 @@ The bonus part has been realise without any Ai or documentation help excepting t
 ## operators
 
 | operators | Utilities |
-
+| --------- | --------- |
 | sa | Only swap the two first elements at the top of stack a |
 | sb | Only swap the two first elements at the top of stack b |
 | ss | Only swap the two first elements at the top of stack a and b |
