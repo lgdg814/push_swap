@@ -6,13 +6,13 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 17:07:15 by gauch             #+#    #+#             */
-/*   Updated: 2026/12/10 18:02:55 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/11 17:15:40 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin_free(char const *s1, char const *s2)
 {
 	char	*strc;
 	size_t	i;

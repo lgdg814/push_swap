@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:37:27 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/10 19:23:53 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/11 17:10:50 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,6 @@ void			rotate_all(t_list **stack_a, t_list **stack_b, t_count *ope_nb);
 void			reverse_rotate_all(t_list **stack_a, t_list **stack_b,
 					t_count *ope_nb);
 
-void			free_for_error(void *content);
 t_list			*fill_lst(char	**av, t_count *flags);
 void			check_flags(char *av, t_count *flags);
 void			ft_assign_rank(t_list *lst);
@@ -71,6 +70,8 @@ float			check_disorder(t_list **stack_a);
 void			decide_disorder(t_list **stack_a, t_list **stack_b,
 					float disorder, t_count *flags);
 void			*free_all(char **array);
+void			*free_all_print(char **array);
+void			free_for_error(void *content);
 
 void			selection_sort(t_list **stack_a, t_list **stack_b,
 					t_count *ope_nb);

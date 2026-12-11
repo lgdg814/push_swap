@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:58:45 by gauch             #+#    #+#             */
-/*   Updated: 2026/12/10 19:37:08 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/11 17:26:57 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ static void	decide_algo(t_list **stack_a, t_list **stack_b, t_count *flags)
 
 	if (error_flags(flags))
 	{
-		ft_printf(1, "Error\n");
+		ft_printf(2, "Error\n");
 		return ;
 	}
 	disorder = check_disorder(stack_a);

@@ -6,13 +6,14 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/10 19:47:38 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/11 17:25:44 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 #include "../libft.h"
 #include "../ft_printf.h"
+#include "srcs/gnl/get_next_line.h"
 
 t_list	*verify_struct(t_list **stack_a)
 {
@@ -53,9 +54,8 @@ static t_list	*parsing_to_lst(char *str)
 		intvar = ft_atoi(inttab[i]);
 		if (intvar > 2147483647 || intvar < -2147483648)
 		{
-			free_all(inttab);
+			free_all_print(inttab);
 			ft_lstclear (&stack_a);
-			ft_printf(2, "Error\n");
 			return (NULL);
 		}
 		ft_lstadd_back(&stack_a, ft_lstnew(intvar));
@@ -122,8 +122,8 @@ t_list	*fill_lst_checker(char **av)
 		}
 		else
 		{
-			full_str = ft_strjoin(full_str, av[i]);
-			full_str = ft_strjoin(full_str, " ");
+			full_str = ft_strjoin_free(full_str, av[i]);
+			full_str = ft_strjoin_free(full_str, " ");
 		}
 		i++;
 	}

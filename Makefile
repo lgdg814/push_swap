@@ -6,7 +6,6 @@ ARFLAGS= rcs
 INCLUDES= .
 FT= ft
 LIBFT= srcs/libft/libft.a
-BONUS= bonus
 SRCS=	operations.c \
 		operations_both.c \
 		selection_sort.c \
@@ -33,7 +32,7 @@ $(NAME): $(OBJS) $(LIBFT)
 $(LIBFT): srcs
 	@make --silent -C srcs/libft
 
-bonus: $(BONUS)
+bonus:
 	@make --silent -C bonus
 
 %.o: %.c

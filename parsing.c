@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:55:40 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/10 19:46:37 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/11 17:16:34 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,15 +47,16 @@ static t_list	*parsing_to_lst(char *str)
 
 	stack_a = NULL;
 	i = 0;
+	if (!str)
+		return (NULL);
 	inttab = ft_split(str, ' ');
 	while (inttab[i])
 	{
 		intvar = ft_atoi(inttab[i]);
 		if (intvar > 2147483647 || intvar < -2147483648)
 		{
-			free_all(inttab);
+			free_all_print(inttab);
 			ft_lstclear (&stack_a);
-			ft_printf(2, "Error\n");
 			return (NULL);
 		}
 		ft_lstadd_back(&stack_a, ft_lstnew(intvar));
@@ -130,8 +131,8 @@ t_list	*fill_lst(char **av, t_count *flags)
 		}
 		else
 		{
-			full_str = ft_strjoin(full_str, av[i]);
-			full_str = ft_strjoin(full_str, " ");
+			full_str = ft_strjoin_free(full_str, av[i]);
+			full_str = ft_strjoin_free(full_str, " ");
 		}
 		i++;
 	}

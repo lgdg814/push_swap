@@ -6,7 +6,7 @@
 /*   By: npierre <npierre@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:01:53 by npierre           #+#    #+#             */
-/*   Updated: 2026/12/10 19:42:35 by npierre          ###   ########.fr       */
+/*   Updated: 2026/12/11 17:23:00 by npierre          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,7 @@ int	main(int ac, char **av)
 	while (line)
 	{
 		exec_op(line, &stack_a, &stack_b);
+		free (line);
 		line = get_next_line(0);
 	}
 	print_error(stack_a, stack_b);
